@@ -142,6 +142,20 @@ td.n{text-align:end}
 .toast.on{opacity:1;transform:none}
 .success{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
 footer{color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)}
+/* login + session */
+.who{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--sky);border-radius:14px;padding:12px 18px;margin-bottom:18px}
+.who .av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:600 16px "Reem Kufi";flex:none}
+.who .id{display:flex;align-items:center;gap:12px}
+.login h2{font-size:26px;margin-bottom:4px}
+.login .big-in{font:600 24px "Readex Pro";letter-spacing:.12em;text-align:center;direction:ltr}
+.perks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px}
+.perks li{display:flex;gap:12px;align-items:flex-start}
+.perks b{display:block}
+.perks i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font:600 15px "Readex Pro";font-style:normal}
+input[readonly]{background:var(--sky);color:var(--mut)}
+.ltr{direction:ltr;text-align:left;font-family:"Readex Pro",sans-serif;letter-spacing:.04em}
+.span2{grid-column:1/-1}
+.hint{font-size:13px;margin-top:-2px}.hint.ok{color:var(--ok)}.hint.no{color:var(--bad)}
 @media(max-width:900px){.calc,.desk,.terms{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.queue{max-height:none}}
 @media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}nav.roles{scrollbar-width:none}.steps li{font-size:11px}.brand .meta{margin-inline-start:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -197,13 +211,34 @@ footer{color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)}
     </div>
   </div>
 
-  <div class="calc" style="margin-top:clamp(28px,4vw,48px)">
+  <div class="calc" id="loginGate" style="margin-top:clamp(28px,4vw,48px)">
+    <form class="panel login" id="loginForm" novalidate>
+      <h2>دخول الطالب/ـة</h2>
+      <p class="note" style="margin-top:0">ادخل برقمك الجامعي لتقديم طلب سلفة ومتابعة طلباتك وأقساطك.</p>
+      <div class="field"><label for="lSid">الرقم الجامعي</label><input type="text" id="lSid" class="big-in" inputmode="numeric" maxlength="9" placeholder="443xxxxxx" autocomplete="username"></div>
+      <div class="actions"><button class="btn" type="submit" style="flex:1">دخول</button></div>
+      <p class="note">في هذا النموذج يكفي الرقم الجامعي للدخول. في التشغيل الفعلي يُربط الدخول بنظام الدخول الموحد للجامعة (الرقم الجامعي وكلمة المرور ورمز التحقق).</p>
+      <p class="note" style="margin-bottom:0">للتجربة: <button type="button" class="btn ghost" data-demo="443200310" style="min-height:34px;padding:2px 12px">443200310</button> طالبة لديها سلفة قائمة.</p>
+    </form>
+    <div class="panel">
+      <h2 style="font-size:24px">بعد الدخول</h2>
+      <ul class="perks">
+        <li><i>1</i><span><b>طلب سلفة ببياناتك</b><span class="note">يُعبّأ رقمك الجامعي تلقائيًا، وتُحفظ بياناتك وحسابك البنكي للطلبات القادمة.</span></span></li>
+        <li><i>2</i><span><b>متابعة الطلب خطوة بخطوة</b><span class="note">من المشرف إلى وحدة البيانات إلى الإدارة المالية.</span></span></li>
+        <li><i>3</i><span><b>جدول أقساطك</b><span class="note">ما خُصم من مكافأتك وما بقي، شهرًا بشهر.</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="applyRow" hidden style="margin-top:clamp(28px,4vw,48px)">
+  <div class="who"><div class="id"><span class="av" id="whoAv">ط</span><div><b id="whoName">الطالب/ـة</b><div class="note">الرقم الجامعي <span class="num" id="whoSid"></span></div></div></div><button class="btn ghost" type="button" id="logoutBtn">تسجيل الخروج</button></div>
+  <div class="calc">
     <form class="panel" id="applyForm" novalidate>
       <h2 style="font-size:26px;margin-bottom:4px">طلب سلفة</h2>
       <p class="note" style="margin-top:0">المبلغ والمدة من الحاسبة أعلاه.</p>
       <div class="grid2">
         <div class="field"><label for="fName">الاسم الرباعي</label><input type="text" id="fName" autocomplete="name" required></div>
-        <div class="field"><label for="fSid">الرقم الجامعي</label><input type="text" id="fSid" inputmode="numeric" maxlength="10" placeholder="9 أرقام" required></div>
+        <div class="field"><label for="fSid">الرقم الجامعي</label><input type="text" id="fSid" inputmode="numeric" maxlength="9" readonly></div>
         <div class="field"><label for="fGender">الطالب/ـة</label><select id="fGender"><option value="طالب">طالب</option><option value="طالبة">طالبة</option></select></div>
         <div class="field"><label for="fCollege">الكلية</label><select id="fCollege"></select></div>
         <div class="field"><label for="fLevel">المستوى الدراسي</label><select id="fLevel"></select></div>
@@ -212,6 +247,13 @@ footer{color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)}
         <div class="field"><label for="fReason">سبب الحاجة</label><select id="fReason"><option>رسوم سكن أو إيجار</option><option>مواصلات</option><option>كتب وأجهزة دراسية</option><option>ظرف أسري طارئ</option><option>علاج</option><option>أخرى</option></select></div>
       </div>
       <div class="field"><label for="fNote">توضيح مختصر</label><textarea id="fNote" maxlength="400"></textarea></div>
+      <h3 style="margin-top:6px">الحساب البنكي لصرف السلفة</h3>
+      <div class="grid2">
+        <div class="field span2"><label for="fIban">رقم الآيبان (IBAN)</label><input type="text" id="fIban" class="ltr" dir="ltr" maxlength="29" placeholder="SA00 0000 0000 0000 0000 0000" autocomplete="off" spellcheck="false"><div class="hint note" id="ibanHint">24 خانة تبدأ بـ SA.</div></div>
+        <div class="field"><label for="fBank">البنك</label><select id="fBank"></select></div>
+        <div class="field"><label for="fHolder">اسم صاحب الحساب</label><input type="text" id="fHolder" placeholder="كما في البنك"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="c3"><span>أقرّ بأن الحساب باسمي، وأن المبلغ يُصرف عليه.</span></label>
       <label class="check"><input type="checkbox" id="c1"><span>أوافق على اقتطاع القسط الشهري من مكافأتي حتى السداد الكامل.</span></label>
       <label class="check"><input type="checkbox" id="c2"><span>أتعهد بسداد المتبقي مباشرة إذا انقطعت المكافأة بتخرج أو انسحاب أو طي قيد، قبل إخلاء الطرف.</span></label>
       <div class="actions"><button class="btn" type="submit">إرسال الطلب</button></div>
@@ -220,10 +262,11 @@ footer{color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)}
       <div id="successBox"></div>
       <div class="panel">
         <h2 style="font-size:24px">تتبّع طلباتك</h2>
-        <div class="actions" style="margin-top:10px"><input type="text" id="trackSid" inputmode="numeric" placeholder="اكتب رقمك الجامعي" style="flex:1 1 180px" aria-label="الرقم الجامعي"><button class="btn ghost" type="button" id="trackBtn">عرض</button></div>
+        <input type="hidden" id="trackSid">
         <div id="trackOut"></div>
       </div>
     </div>
+  </div>
   </div>
 </div></section>
 
@@ -302,6 +345,19 @@ const SAMPLE=[
  {id:'s6',ref:'1448-2012',name:'سارة خالد المطيري',sid:'445200144',gender:'طالبة',college:'أصول الدين',level:1,gpa:0,phone:'0558884433',stipend:840,amount:3000,months:5,reason:'أخرى',note:'',status:'rejected',paid:0,createdAt:Date.now()-30*864e5,history:[{by:'الطالب',act:'قدّم الطلب',at:Date.now()-30*864e5},{by:'المشرف',act:'رفض الطلب',note:'المستوى الأول، والقسط يتجاوز 30% من المكافأة.',at:Date.now()-29*864e5}]}
 ];
 
+const BANKS={'10':'البنك الأهلي السعودي','80':'مصرف الراجحي','05':'مصرف الإنماء','20':'بنك الرياض','15':'بنك البلاد','30':'البنك العربي الوطني','45':'البنك السعودي الأول (ساب)','55':'البنك السعودي الفرنسي','60':'بنك الجزيرة','65':'البنك السعودي للاستثمار'};
+['SA3880526018159083016613','SA8510186091390996030824','SA8405628194821993518190','SA8220937865797543231948','SA5380757491186252760189','SA9615555979711471049746'].forEach((ib,i)=>{SAMPLE[i].iban=ib;SAMPLE[i].bank=bankOf(ib);SAMPLE[i].holder=SAMPLE[i].name});
+
+/* ---------- bank / IBAN ---------- */
+function ibanClean(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function ibanOk(s){s=ibanClean(s);if(!/^SA\d{22}$/.test(s))return false;const r=(s.slice(4)+s.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55);let m=0;for(const d of r)m=(m*10+ +d)%97;return m===1}
+function ibanFmt(s){return ibanClean(s).replace(/(.{4})/g,'$1 ').trim()}
+function ibanMask(s){s=ibanClean(s);return s?s.slice(0,4)+' •••• •••• •••• '+s.slice(-4):'—'}
+function bankOf(s){return BANKS[ibanClean(s).slice(4,6)]||''}
+const SESSION_KEY='sulfa_sid';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let ME=null;
+
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)}
 function setSync(k){const d=$('#dot'),s=$('#sync');d.className='dot'+(k==='live'?' live':k==='err'?' err':'');
  s.textContent={live:'متصل — البيانات مشتركة',preview:'وضع المعاينة — لا تُحفظ البيانات',slow:'تعذّر الاتصال بعد، قد تكون البيانات قديمة',err:'انقطع الاتصال بالبيانات'}[k]||'جارٍ الاتصال…';
@@ -312,7 +368,8 @@ function checks(l){
  const p=inst(l)/l.stipend;
  return[[l.level>=2,'أتمّ فصلًا دراسيًا على الأقل (المستوى '+l.level+')'],[Number(l.gpa)>=2,'المعدل التراكمي '+Number(l.gpa).toFixed(2)+' من 5 (الحد 2.00)'],
  [!other,other?'لديه سلفة أخرى قائمة أو تحت الإجراء':'لا توجد سلفة أخرى قائمة'],[p<=.3,'القسط '+Math.round(p*100)+'% من المكافأة (الحد 30%)'],
- [l.months<=remain,'مدة السداد '+l.months+' أشهر ضمن المدة الدراسية المتبقية (~'+remain+' شهرًا)'],[l.amount>=500&&l.amount<=3000,'المبلغ '+fmt(l.amount)+' ر.س ضمن الحد']];
+ [l.months<=remain,'مدة السداد '+l.months+' أشهر ضمن المدة الدراسية المتبقية (~'+remain+' شهرًا)'],[l.amount>=500&&l.amount<=3000,'المبلغ '+fmt(l.amount)+' ر.س ضمن الحد'],
+ [ibanOk(l.iban),ibanOk(l.iban)?'آيبان سعودي صحيح'+(l.bank?' في '+l.bank:''):'لا يوجد آيبان صحيح للصرف']];
 }
 function steps(l){const cur=STEP[l.status]||0;const names=['تقديم الطلب','تحقق المشرف','وحدة البيانات','الاعتماد والصرف','السداد'];
  let rejAt=0;if(l.status==='rejected'){const h=[...(l.history||[])].reverse().find(x=>/رفض/.test(x.act));rejAt={المشرف:2,'وحدة البيانات':3,'الإدارة المالية':4}[h?.by]||2}
@@ -347,12 +404,17 @@ $('#applyForm').addEventListener('submit',async e=>{e.preventDefault();
  if(!/^\d{9}$/.test(sid))return toast('الرقم الجامعي 9 أرقام');
  if(!(gpa>=0&&gpa<=5))return toast('المعدل بين 0 و5');
  if(!/^05\d{8}$/.test(phone))return toast('رقم الجوال يبدأ بـ 05 ومن 10 أرقام');
+ const iban=ibanClean(v('fIban')),bank=v('fBank'),holder=v('fHolder');
+ if(!ibanOk(iban))return toast('رقم الآيبان غير صحيح، تحقّق منه');
+ if(!bank)return toast('اختر البنك');
+ if(holder.split(/\s+/).length<2)return toast('اكتب اسم صاحب الحساب كما في البنك');
+ if(!$('#c3').checked)return toast('يلزم الإقرار بأن الحساب باسمك');
  if(!$('#c1').checked||!$('#c2').checked)return toast('يلزم الموافقة على الإقرارين');
  if(Math.ceil(calc.amt/calc.mon)/calc.stip>.3)return toast('القسط يتجاوز 30% من المكافأة، عدّل الحاسبة');
  if(LOANS.some(x=>x.sid===sid&&['pending_sup','pending_data','pending_fin','active'].includes(x.status)))return toast('لديك سلفة قائمة أو طلب تحت الإجراء');
  const id='L'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- const l={id,ref:'1448-'+String(Math.floor(1000+Math.random()*9000)),name,sid,phone,gender:v('fGender'),college:v('fCollege'),level:+v('fLevel'),gpa,stipend:calc.stip,amount:calc.amt,months:calc.mon,reason:v('fReason'),note:v('fNote'),status:'pending_sup',paid:0,createdAt:Date.now(),history:[{by:'الطالب',act:'قدّم الطلب',at:Date.now()}]};
- if(await save(l)){$('#applyForm').reset();$('#fLevel').value='3';
+ const l={id,ref:'1448-'+String(Math.floor(1000+Math.random()*9000)),name,sid,phone,gender:v('fGender'),college:v('fCollege'),level:+v('fLevel'),gpa,stipend:calc.stip,amount:calc.amt,months:calc.mon,reason:v('fReason'),note:v('fNote'),iban,bank,holder,status:'pending_sup',paid:0,createdAt:Date.now(),history:[{by:'الطالب',act:'قدّم الطلب',at:Date.now()}]};
+ if(await save(l)){store.set('sulfa_profile_'+sid,{name,phone,gender:l.gender,college:l.college,level:l.level,gpa,iban,bank,holder});$('#applyForm').reset();fillForm();
   $('#successBox').innerHTML='<div class="tcard success" style="margin:0 0 14px"><h3 style="margin:0">وصل طلبك</h3><p style="margin:6px 0 0">رقم الطلب <b class="num">'+esc(l.ref)+'</b>. سيصلك القرار بعد مراجعة المشرف ووحدة البيانات والإدارة المالية.</p></div>';
   $('#trackSid').value=sid;renderTrack();toast('تم إرسال الطلب')}});
 function renderTrack(){const sid=$('#trackSid').value.trim();const out=$('#trackOut');if(!sid){out.innerHTML='<p class="note">طلباتك وحالتها وجدول أقساطها تظهر هنا.</p>';return}
@@ -361,7 +423,32 @@ function renderTrack(){const sid=$('#trackSid').value.trim();const out=$('#track
  out.innerHTML=mine.map(l=>'<div class="tcard"><div class="h"><b>طلب <span class="num">'+esc(l.ref)+'</span></b>'+pill(l.status)+'</div><div class="note"><span class="num">'+fmt(l.amount)+' ر.س</span> على '+esc(l.months)+' أشهر — قسط <span class="num">'+fmt(inst(l))+' ر.س</span></div>'+steps(l)
   +(l.status==='rejected'?'<p class="status no">'+esc(([...(l.history||[])].reverse().find(h=>h.note)||{}).note||'رُفض الطلب')+'</p>':'')
   +(l.startMonth&&['active','closed','pending_fin'].includes(l.status)?'<details'+(l.status==='active'?' open':'')+'><summary style="cursor:pointer;min-height:36px">جدول الأقساط</summary>'+schedule(l)+'</details>':'')+'</div>').join('')}
-$('#trackBtn').addEventListener('click',renderTrack);$('#trackSid').addEventListener('keydown',e=>{if(e.key==='Enter')renderTrack()});
+
+/* ---------- student session ---------- */
+$('#fBank').innerHTML='<option value="">— اختر البنك —</option>'+[...new Set(Object.values(BANKS))].map(b=>'<option>'+b+'</option>').join('')+'<option>بنك آخر</option>';
+function ibanHint(){const raw=$('#fIban').value,s=ibanClean(raw),h=$('#ibanHint');
+ if(!s){h.className='hint note';h.textContent='24 خانة تبدأ بـ SA.';return}
+ if(s.length<24){h.className='hint note';h.textContent='أدخلت '+s.length+' من 24 خانة.';return}
+ if(ibanOk(s)){h.className='hint ok';const b=bankOf(s);h.textContent='آيبان صحيح'+(b?' — '+b:'');if(b)$('#fBank').value=b}else{h.className='hint no';h.textContent='الآيبان غير صحيح، راجع الأرقام.'}}
+$('#fName').addEventListener('change',e=>{if(!$('#fHolder').value.trim())$('#fHolder').value=e.target.value.trim()});
+$('#fIban').addEventListener('input',e=>{const el=e.target,end=el.selectionStart===el.value.length;el.value=ibanFmt(el.value).slice(0,29);if(end)el.selectionStart=el.selectionEnd=el.value.length;ibanHint()});
+function profileFor(sid){const p=store.get('sulfa_profile_'+sid);if(p)return p;
+ const last=LOANS.filter(x=>x.sid===sid).sort((a,b)=>b.createdAt-a.createdAt)[0];
+ return last?{name:last.name,phone:last.phone,gender:last.gender,college:last.college,level:last.level,gpa:last.gpa,iban:last.iban,bank:last.bank,holder:last.holder}:null}
+function fillForm(){if(!ME)return;const p=profileFor(ME)||{};$('#fSid').value=ME;
+ const set=(id,v)=>{if(v!==undefined&&v!==null&&v!=='')$('#'+id).value=v};
+ set('fName',p.name);set('fPhone',p.phone);set('fGender',p.gender);set('fCollege',p.college);set('fLevel',p.level||3);set('fGpa',p.gpa);
+ set('fIban',p.iban?ibanFmt(p.iban):'');set('fBank',p.bank);set('fHolder',p.holder||p.name);ibanHint()}
+function renderSession(){const on=!!ME;$('#loginGate').hidden=on;$('#loginGate').style.display=on?'none':'';$('#applyRow').hidden=!on;
+ if(!on)return;const p=profileFor(ME);const nm=p?.name||'طالب/ـة جديد';
+ $('#whoName').textContent=nm;$('#whoSid').textContent=ME;$('#whoAv').textContent=(p?.name||'ط').trim().charAt(0);
+ $('#trackSid').value=ME;fillForm();renderTrack()}
+function login(sid){sid=String(sid||'').replace(/\D/g,'');if(!/^\d{9}$/.test(sid))return toast('الرقم الجامعي 9 أرقام');
+ ME=sid;store.set(SESSION_KEY,sid);$('#successBox').innerHTML='';renderSession();toast('مرحبًا بك')}
+$('#loginForm').addEventListener('submit',e=>{e.preventDefault();login($('#lSid').value)});
+$('#loginGate').addEventListener('click',e=>{const d=e.target.closest('[data-demo]');if(d){$('#lSid').value=d.dataset.demo;login(d.dataset.demo)}});
+$('#logoutBtn').addEventListener('click',()=>{ME=null;store.del(SESSION_KEY);$('#applyForm').reset();$('#successBox').innerHTML='';$('#lSid').value='';renderSession();toast('تم تسجيل الخروج')});
+ME=(s=>/^\d{9}$/.test(s||'')?s:null)(store.get(SESSION_KEY));
 
 /* ---------- staff ---------- */
 function kpis(role){const by=s=>LOANS.filter(x=>x.status===s);const act=by('active');
@@ -388,6 +475,7 @@ function detail(l,R){
  const c=checks(l),mine=l.status===R.st,p=Math.round(inst(l)/l.stipend*100);
  let h='<div class="tcard" style="margin:0;border:0;padding:0"><div class="h"><h2 style="font-size:24px">'+esc(l.name)+'</h2>'+pill(l.status)+'</div><div class="note">'+esc(l.gender)+' — '+esc(l.college)+' — الرقم الجامعي <span class="num">'+esc(l.sid)+'</span> — جوال <span class="num">'+esc(l.phone)+'</span></div></div>'
  +'<div class="facts"><div><span>المبلغ</span><b class="num">'+fmt(l.amount)+' ر.س</b></div><div><span>المدة</span><b>'+esc(l.months)+' أشهر</b></div><div><span>القسط</span><b class="num">'+fmt(inst(l))+' ر.س ('+p+'%)</b></div><div><span>المكافأة</span><b class="num">'+fmt(l.stipend)+' ر.س</b></div><div><span>المستوى / المعدل</span><b class="num">'+esc(l.level)+' / '+Number(l.gpa).toFixed(2)+'</b></div><div><span>السبب</span><b>'+esc(l.reason)+'</b></div></div>'
+ +'<div class="facts" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-top:0"><div><span>الآيبان'+(view==='finance'?'':' (يظهر كاملًا للإدارة المالية)')+'</span><b class="ltr" dir="ltr" style="display:block">'+esc(view==='finance'?ibanFmt(l.iban)||'—':ibanMask(l.iban))+'</b></div><div><span>البنك / صاحب الحساب</span><b>'+esc(l.bank||'—')+'</b><div class="note">'+esc(l.holder||'')+'</div></div></div>'
  +(l.note?'<p style="margin:0 0 8px">'+esc(l.note)+'</p>':'')+steps(l)
  +'<h3>التحقق الآلي من الأهلية</h3><ul class="chk">'+c.map(([ok,t])=>'<li class="'+(ok?'':'x')+'">'+esc(t)+'</li>').join('')+'</ul>';
  if(mine){
@@ -425,7 +513,7 @@ async function save(l){const body=JSON.parse(JSON.stringify(l));delete body.id;
 
 function renderAll(){
  const c=s=>LOANS.filter(x=>x.status===s).length;$('#b-sup').textContent=c('pending_sup');$('#b-data').textContent=c('pending_data');$('#b-fin').textContent=c('pending_fin');
- if(view==='student')renderTrack();else renderStaff();
+ if(view==='student')renderSession();else renderStaff();
 }
 function route(){const h=location.hash.slice(1);view=['student','supervisor','data','finance','terms'].includes(h)?h:'student';
  document.querySelectorAll('nav.roles a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===view?'page':'false'));
