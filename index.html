@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سلفة — منصة سلف الطلاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ، رسمي، جامعي، موثوق — خدمة مالية للطلاب بلا ربا ولا رسوم
+   IDEA: «إشعار المكافأة الشهرية» — قسيمة مسير المكافأة يظهر فيها القسط مقتطعًا
+   PICTURE: قسيمة المكافأة الحية بجوار الحاسبة: المكافأة، القسط، الصافي، وأشهر السداد
+   COLOUR and TYPE: أزرق جامعي عميق مسيطر، سماوي فاتح مساند، ذهبي رملي واحد للتمييز؛ رِيم كوفي للعناوين، بلكس عربي للنص، ريدكس للأرقام، أميري للآية
+   LAYOUT: شريط رأس أزرق بنقش نجدي، تبويبات الأدوار، الأداة في الشاشة الأولى، ولوحات الموظفين قائمة + تفاصيل */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1626);--ink:light-dark(#0d1b2e,#e6eef8);--mut:light-dark(#53647a,#9fb2c8);
+--blue:light-dark(#114a86,#5aa0e6);--deep:#0b2f57;--sky:light-dark(#eaf2fb,#12243b);--card:light-dark(#ffffff,#0f1f34);
+--line:light-dark(#d6e1ee,#22395a);--gold:#d99a2b;--ok:light-dark(#1d7a55,#4cc48f);--bad:light-dark(#b43b3b,#ef7d7d);--warn:light-dark(#9a6a10,#e9b44c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+.num{font-family:"Readex Pro",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* header */
+.top{background:var(--deep);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.top svg.pat{position:absolute;inset:0;width:100%;height:100%;opacity:.13;pointer-events:none}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:relative}
+.logo{width:54px;height:54px;flex:none}
+.brand h1{font-size:clamp(34px,5vw,48px);font-weight:700;letter-spacing:0}
+.brand p{margin:0;color:#c6d8ee;font-size:15px}
+.brand .meta{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 12px;font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.dot{width:8px;height:8px;border-radius:50%;background:#9fb2c8}.dot.live{background:#4cc48f}.dot.err{background:#ef7d7d}
+nav.roles{display:flex;gap:4px;margin-top:22px;overflow-x:auto;position:relative}
+nav.roles a{flex:none;color:#c6d8ee;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:500;min-height:44px;display:flex;align-items:center;gap:8px}
+nav.roles a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav.roles .badge{background:var(--gold);color:#1b1200;border-radius:99px;font:600 12px "Readex Pro";padding:1px 8px}
+.view{display:none}.view.on{display:block}
+.note{font-size:13px;color:var(--mut)}
+/* student calc */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px)}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label,.lbl{font-weight:600;font-size:15px}
+input[type=text],input[type=number],input[type=tel],select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 14px;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 120px;min-height:46px;border:1px solid var(--line);background:var(--bg);border-radius:12px;cursor:pointer;padding:6px 10px}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.rangeval{display:flex;justify-content:space-between;align-items:baseline}
+.rangeval .num{font-size:22px;font-weight:600;color:var(--blue)}
+/* slip */
+.slip{background:var(--sky);border-radius:18px;padding:clamp(18px,2.6vw,30px);position:relative;border-top:6px solid var(--blue)}
+.slip::after{content:"";position:absolute;inset-inline:18px;bottom:-1px;height:10px;background:radial-gradient(circle at 8px 10px,var(--bg) 6px,transparent 6.5px) 0 0/16px 10px repeat-x}
+.slip .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.big{font:700 clamp(46px,7vw,68px)/1 "Readex Pro";color:var(--blue);margin:14px 0 4px}
+.big small{font-size:20px;font-weight:500;color:var(--mut)}
+.rows{margin:18px 0 10px;border-top:1px dashed var(--line)}
+.rows div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line)}
+.rows .neg{color:var(--bad)}.rows .tot{font-weight:700}
+.bar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--line);margin:12px 0 6px}
+.bar i{background:var(--gold);display:block;transition:width .35s}.bar b{background:var(--blue);display:block;flex:1}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;background:var(--gold)}
+.legend span+span::before{background:var(--blue)}
+.months{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.months span{font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 9px}
+.status{margin-top:14px;padding:10px 14px;border-radius:12px;font-weight:500;font-size:15px}
+.status.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.status.no{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+/* form */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--blue)}
+.btn{min-height:46px;border:0;border-radius:12px;padding:10px 22px;font-weight:600;cursor:pointer;background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.red{background:var(--bad)}.btn.ok{background:var(--ok)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h h2{font-size:clamp(24px,3vw,32px)}
+/* stepper */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0;counter-reset:s}
+.steps li{list-style:none;text-align:center;font-size:12.5px;color:var(--mut);position:relative;padding-top:34px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;inset-inline:0;margin:auto;width:28px;height:28px;border-radius:50%;background:var(--sky);border:2px solid var(--line);display:grid;place-items:center;font:600 13px "Readex Pro";color:var(--mut)}
+.steps li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#fff}
+.steps li.cur{color:var(--ink);font-weight:600}.steps li.cur::before{background:var(--gold);border-color:var(--gold);color:#1b1200}
+.steps li.rej::before{content:"×";background:var(--bad);border-color:var(--bad);color:#fff}
+.steps{padding:0}
+.tcard{border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px;background:var(--card)}
+.tcard .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:600;background:var(--sky);color:var(--blue);white-space:nowrap}
+.pill.active{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--warn)}
+.pill.closed{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.pill.rejected{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+/* staff */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--sky);border-radius:16px;padding:14px 18px}
+.kpi b{display:block;font:600 clamp(24px,3vw,32px)/1.2 "Readex Pro";color:var(--blue)}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 16px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.desk{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18px;align-items:start}
+.queue{display:grid;gap:8px;max-height:720px;overflow-y:auto;padding-inline-end:2px}
+.qi{text-align:start;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;display:grid;gap:2px;width:100%}
+.qi[aria-current=true]{border-color:var(--blue);box-shadow:inset -4px 0 0 var(--blue)}
+.qi .r{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--mut)}
+.qi strong{font-weight:600}
+.empty{padding:34px 18px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:16px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.facts div{background:var(--sky);border-radius:12px;padding:10px 12px}
+.facts span{display:block;font-size:12.5px;color:var(--mut)}
+.facts b{font-weight:600}
+.chk{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.chk li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.chk li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--ok);color:#fff;margin-top:2px}
+.chk li.x::before{content:"!";background:var(--bad)}
+.hist{border-inline-start:2px solid var(--line);margin:10px 6px 0;padding-inline-start:16px;display:grid;gap:10px;font-size:14px}
+.hist div{position:relative}.hist div::before{content:"";position:absolute;inset-inline-start:-23px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.hist small{color:var(--mut);display:block}
+h3{font-size:19px;margin:18px 0 6px}
+.prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+th{font-weight:600;color:var(--mut);font-size:13.5px}
+td.n{text-align:end}
+/* terms */
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.terms ol,.terms ul{margin:8px 0 0;padding-inline-start:22px}.terms li{margin:6px 0}
+.ayah{font:400 clamp(20px,2.4vw,26px)/1.9 "Amiri",serif;text-align:center;color:var(--blue);margin:0 0 6px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.flow div{background:var(--sky);border-radius:14px;padding:14px;position:relative}
+.flow b{display:block;font-family:"Reem Kufi";font-size:17px;font-weight:600;color:var(--blue)}
+.flow span{font-size:13.5px;color:var(--mut)}
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:92vw;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;opacity:0;transform:translateY(20px);transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:none}
+.success{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+footer{color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)}
+@media(max-width:900px){.calc,.desk,.terms{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.queue{max-height:none}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}nav.roles{scrollbar-width:none}.steps li{font-size:11px}.brand .meta{margin-inline-start:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top band">
+  <svg class="pat" aria-hidden="true"><defs><pattern id="p" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 48 L24 24 L48 48 M0 0 L24 24 L48 0" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M24 12 L30 24 L24 36 L18 24Z" fill="#fff" opacity=".5"/></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 54 54" aria-hidden="true"><rect x="3" y="3" width="48" height="48" rx="14" fill="#fff" opacity=".1"/><path d="M27 9 L45 27 L27 45 L9 27Z" fill="none" stroke="#d99a2b" stroke-width="2.4"/><circle cx="27" cy="27" r="7" fill="#fff"/><path d="M27 20v14M22 27h10" stroke="#0b2f57" stroke-width="2.2"/></svg>
+      <div><h1>سلفة</h1><p>قرض حسن لطلاب وطالبات جامعة الإمام، يُسدَّد من المكافأة الشهرية</p></div>
+      <div class="meta"><span class="chip"><span class="dot" id="dot"></span><span id="sync">جارٍ الاتصال…</span></span><span class="chip">نموذج مقترح غير رسمي</span></div>
+    </div>
+    <nav class="roles" aria-label="الأدوار">
+      <a href="#student" data-v="student">الطالب/ـة</a>
+      <a href="#supervisor" data-v="supervisor">المشرف <span class="badge num" id="b-sup">0</span></a>
+      <a href="#data" data-v="data">وحدة البيانات <span class="badge num" id="b-data">0</span></a>
+      <a href="#finance" data-v="finance">الإدارة المالية <span class="badge num" id="b-fin">0</span></a>
+      <a href="#terms" data-v="terms">الشروط والسداد</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- STUDENT -->
+<section class="view band" id="v-student"><div class="wrap">
+  <div class="sec-h"><div><h2>احسب سلفتك قبل أن تقدّم</h2><p class="note">بلا فوائد ولا رسوم. يُقتطع القسط من مكافأتك الشهرية مباشرة.</p></div></div>
+  <div class="calc">
+    <div class="panel">
+      <div class="field"><span class="lbl">مكافأتك الشهرية</span>
+        <div class="seg" id="stipSeg"><button type="button" data-s="840" aria-pressed="true">840 ر.س — الكليات النظرية</button><button type="button" data-s="990" aria-pressed="false">990 ر.س — الكليات العلمية</button></div></div>
+      <div class="field"><div class="rangeval"><label for="amt">مبلغ السلفة</label><span class="num"><span id="amtV">1500</span> ر.س</span></div>
+        <input type="range" id="amt" min="500" max="3000" step="100" value="1500"><div class="rangeval note"><span>500</span><span>3000</span></div></div>
+      <div class="field"><div class="rangeval"><label for="mon">مدة السداد</label><span class="num"><span id="monV">6</span> أشهر</span></div>
+        <input type="range" id="mon" min="3" max="10" step="1" value="6"><div class="rangeval note"><span>3 أشهر</span><span>10 أشهر</span></div></div>
+      <p class="note" style="margin:0">الحد الأعلى للقسط 30% من المكافأة، ولا تُقبل سلفة جديدة قبل سداد السابقة.</p>
+    </div>
+    <div class="slip" aria-live="polite">
+      <div class="hd"><span>إشعار المكافأة الشهرية بعد السلفة</span><span id="slipStart"></span></div>
+      <div class="big"><span id="inst" class="num">250</span> <small>ر.س شهريًا</small></div>
+      <div class="note" id="instNote"></div>
+      <div class="rows">
+        <div><span>المكافأة</span><span class="num" id="rS">840 ر.س</span></div>
+        <div class="neg"><span>قسط السلفة</span><span class="num" id="rI">−250 ر.س</span></div>
+        <div class="tot"><span>صافي ما يصلك</span><span class="num" id="rN">590 ر.س</span></div>
+      </div>
+      <div class="bar"><i id="barI"></i><b></b></div>
+      <div class="legend"><span>القسط <b class="num" id="pct">30%</b></span><span>الصافي</span></div>
+      <div class="months" id="monList"></div>
+      <div class="status" id="calcStatus"></div>
+    </div>
+  </div>
+
+  <div class="calc" style="margin-top:clamp(28px,4vw,48px)">
+    <form class="panel" id="applyForm" novalidate>
+      <h2 style="font-size:26px;margin-bottom:4px">طلب سلفة</h2>
+      <p class="note" style="margin-top:0">المبلغ والمدة من الحاسبة أعلاه.</p>
+      <div class="grid2">
+        <div class="field"><label for="fName">الاسم الرباعي</label><input type="text" id="fName" autocomplete="name" required></div>
+        <div class="field"><label for="fSid">الرقم الجامعي</label><input type="text" id="fSid" inputmode="numeric" maxlength="10" placeholder="9 أرقام" required></div>
+        <div class="field"><label for="fGender">الطالب/ـة</label><select id="fGender"><option value="طالب">طالب</option><option value="طالبة">طالبة</option></select></div>
+        <div class="field"><label for="fCollege">الكلية</label><select id="fCollege"></select></div>
+        <div class="field"><label for="fLevel">المستوى الدراسي</label><select id="fLevel"></select></div>
+        <div class="field"><label for="fGpa">المعدل التراكمي (من 5)</label><input type="number" id="fGpa" step="0.01" min="0" max="5" inputmode="decimal" required></div>
+        <div class="field"><label for="fPhone">رقم الجوال</label><input type="tel" id="fPhone" placeholder="05xxxxxxxx" maxlength="10" required></div>
+        <div class="field"><label for="fReason">سبب الحاجة</label><select id="fReason"><option>رسوم سكن أو إيجار</option><option>مواصلات</option><option>كتب وأجهزة دراسية</option><option>ظرف أسري طارئ</option><option>علاج</option><option>أخرى</option></select></div>
+      </div>
+      <div class="field"><label for="fNote">توضيح مختصر</label><textarea id="fNote" maxlength="400"></textarea></div>
+      <label class="check"><input type="checkbox" id="c1"><span>أوافق على اقتطاع القسط الشهري من مكافأتي حتى السداد الكامل.</span></label>
+      <label class="check"><input type="checkbox" id="c2"><span>أتعهد بسداد المتبقي مباشرة إذا انقطعت المكافأة بتخرج أو انسحاب أو طي قيد، قبل إخلاء الطرف.</span></label>
+      <div class="actions"><button class="btn" type="submit">إرسال الطلب</button></div>
+    </form>
+    <div>
+      <div id="successBox"></div>
+      <div class="panel">
+        <h2 style="font-size:24px">تتبّع طلباتك</h2>
+        <div class="actions" style="margin-top:10px"><input type="text" id="trackSid" inputmode="numeric" placeholder="اكتب رقمك الجامعي" style="flex:1 1 180px" aria-label="الرقم الجامعي"><button class="btn ghost" type="button" id="trackBtn">عرض</button></div>
+        <div id="trackOut"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- STAFF (shared template) -->
+<section class="view band" id="v-staff"><div class="wrap" id="staff"></div></section>
+
+<!-- TERMS -->
+<section class="view band" id="v-terms"><div class="wrap">
+  <p class="ayah">﴿مَّن ذَا الَّذِي يُقْرِضُ اللَّهَ قَرْضًا حَسَنًا فَيُضَاعِفَهُ لَهُ أَضْعَافًا كَثِيرَةً﴾</p>
+  <p class="note" style="text-align:center;margin-top:0">سورة البقرة: 245</p>
+  <h2 style="font-size:clamp(24px,3vw,32px);margin-top:24px">مسار الطلب</h2>
+  <div class="flow">
+    <div><b>1. التقديم</b><span>يقدّم الطالب/ـة الطلب من المنصة مع الإقرارات.</span></div>
+    <div><b>2. المشرف</b><span>يتحقق من الأهلية والانتظام ومبرر الحاجة.</span></div>
+    <div><b>3. وحدة البيانات</b><span>تطابق البيانات مع سجل المكافآت وتحدد شهر بدء الخصم.</span></div>
+    <div><b>4. الإدارة المالية</b><span>تعتمد الطلب وتصرف المبلغ على حساب المكافأة.</span></div>
+    <div><b>5. السداد</b><span>اقتطاع شهري حتى الإغلاق، مع إمكان السداد المبكر.</span></div>
+  </div>
+  <div class="terms">
+    <div class="panel"><h3 style="margin-top:0">شروط الأهلية</h3><ol>
+      <li>أن يكون الطالب/ـة منتظمًا ومستحقًا للمكافأة الشهرية.</li>
+      <li>أن يكون قد أتمّ فصلًا دراسيًا واحدًا على الأقل (المستوى الثاني فما فوق).</li>
+      <li>ألا يقل المعدل التراكمي عن 2.00 من 5، وألا يكون عليه إنذار أكاديمي.</li>
+      <li>ألا تكون عليه سلفة قائمة أو طلب تحت الإجراء.</li>
+      <li>أن تكفي المدة الدراسية المتبقية لاستكمال الأقساط (نحو 4 أشهر مكافأة لكل فصل متبقٍّ).</li>
+    </ol></div>
+    <div class="panel"><h3 style="margin-top:0">حدود السلفة</h3><ul>
+      <li>من 500 إلى 3000 ريال.</li>
+      <li>مدة السداد من 3 إلى 10 أشهر.</li>
+      <li>لا يتجاوز القسط الشهري 30% من المكافأة.</li>
+      <li>قرض حسن: يُردّ المبلغ نفسه، بلا فائدة ولا رسوم إدارية ولا غرامة تأخير.</li>
+    </ul></div>
+    <div class="panel"><h3 style="margin-top:0">طريقة السداد</h3><ul>
+      <li><b>الاقتطاع الشهري:</b> يُخصم القسط تلقائيًا من المكافأة بدءًا من الشهر الذي تحدده وحدة البيانات.</li>
+      <li><b>القسط الأخير</b> يُعدَّل ليطابق المتبقي تمامًا.</li>
+      <li><b>السداد المبكر</b> متاح في أي وقت دون أي رسوم.</li>
+      <li><b>شهر بلا مكافأة:</b> يُرحَّل القسط إلى الشهر التالي ولا يتضاعف.</li>
+    </ul></div>
+    <div class="panel"><h3 style="margin-top:0">عند انقطاع المكافأة</h3><ul>
+      <li>عند التخرج أو الانسحاب أو طي القيد يُسدَّد المتبقي مباشرة بتحويل إلى حساب الصندوق.</li>
+      <li>يُشترط السداد الكامل قبل إخلاء الطرف.</li>
+      <li>للحالات المتعسرة يجوز للإدارة إعادة الجدولة دون زيادة على أصل الدين ﴿وَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ﴾.</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">نموذج مقترح للعرض على الإدارة، ولا يمثّل جامعة الإمام محمد بن سعود الإسلامية رسميًا. الشروط والمبالغ مقترحة قابلة للتعديل. <span id="sampleNote"></span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const addM=(ym,k)=>{let[y,m]=ym.split('-').map(Number);m+=k;y+=Math.floor((m-1)/12);m=((m-1)%12+12)%12+1;return y+'-'+String(m).padStart(2,'0')};
+const mLabel=ym=>{if(!ym)return'—';const[y,m]=ym.split('-').map(Number);return MN[m-1]+' '+y};
+const now=new Date();const thisYM=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');const nextYM=addM(thisYM,1);
+const dstr=t=>{try{return new Date(t).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'})}catch(e){return''}};
+const COLLEGES=['الشريعة','أصول الدين','اللغة العربية','الدعوة والإعلام','العلوم الاجتماعية','الاقتصاد والعلوم الإدارية','اللغات والترجمة','علوم الحاسب والمعلومات','العلوم','الهندسة','الطب','المعهد العالي للقضاء'];
+const ST={pending_sup:'بانتظار المشرف',pending_data:'لدى وحدة البيانات',pending_fin:'لدى الإدارة المالية',active:'قيد السداد',closed:'مُسدَّدة',rejected:'مرفوضة'};
+const STEP={pending_sup:2,pending_data:3,pending_fin:4,active:5,closed:6};
+const ROLE={supervisor:{name:'المشرف',st:'pending_sup',next:'pending_data',act:'اعتماد الأهلية وإحالة لوحدة البيانات',confirm:['تحققتُ من انتظام الطالب/ـة في نظام الجامعة','مبرر الحاجة مقبول']},
+ data:{name:'وحدة البيانات',st:'pending_data',next:'pending_fin',act:'تدقيق وإحالة للإدارة المالية',confirm:['طابقتُ البيانات مع سجل المكافآت','لا توجد استقطاعات أخرى تتعارض مع القسط']},
+ finance:{name:'الإدارة المالية',st:'pending_fin',next:'active',act:'اعتماد الطلب وصرف المبلغ',confirm:['الاعتماد المالي متوفر في بند السلف']}};
+const inst=l=>Math.ceil(l.amount/l.months);
+const lastInst=l=>l.amount-inst(l)*(l.months-1);
+
+let LOANS=[],db=null,view='student',sel={},tab={},calc={stip:840,amt:1500,mon:6};
+const SAMPLE=[
+ {id:'s1',ref:'1448-2051',name:'عبدالله سعد الدوسري',sid:'443100217',gender:'طالب',college:'الشريعة',level:5,gpa:4.1,phone:'0551234567',stipend:840,amount:2000,months:8,reason:'رسوم سكن أو إيجار',note:'سكن قريب من الجامعة بعد انتقال الأسرة.',status:'pending_sup',paid:0,createdAt:Date.now()-2*864e5,history:[{by:'الطالب',act:'قدّم الطلب',at:Date.now()-2*864e5}]},
+ {id:'s2',ref:'1448-2047',name:'نورة محمد القحطاني',sid:'444200981',gender:'طالبة',college:'اللغة العربية',level:3,gpa:4.6,phone:'0509876543',stipend:840,amount:1200,months:6,reason:'كتب وأجهزة دراسية',note:'حاسب محمول للبحوث.',status:'pending_data',paid:0,createdAt:Date.now()-5*864e5,history:[{by:'الطالب',act:'قدّم الطلب',at:Date.now()-5*864e5},{by:'المشرف',act:'اعتمد الأهلية',note:'منتظمة ومعدلها ممتاز.',at:Date.now()-4*864e5}]},
+ {id:'s3',ref:'1448-2039',name:'فيصل ناصر العتيبي',sid:'442100455',gender:'طالب',college:'علوم الحاسب والمعلومات',level:6,gpa:3.4,phone:'0532221100',stipend:990,amount:2500,months:10,reason:'مواصلات',note:'',status:'pending_fin',startMonth:nextYM,paid:0,createdAt:Date.now()-9*864e5,history:[{by:'الطالب',act:'قدّم الطلب',at:Date.now()-9*864e5},{by:'المشرف',act:'اعتمد الأهلية',at:Date.now()-8*864e5},{by:'وحدة البيانات',act:'دقّقت وأحالت',note:'بدء الخصم '+mLabel(nextYM),at:Date.now()-6*864e5}]},
+ {id:'s4',ref:'1448-1988',name:'ريم عبدالعزيز الشهري',sid:'443200310',gender:'طالبة',college:'الدعوة والإعلام',level:4,gpa:3.9,phone:'0545550011',stipend:840,amount:1500,months:6,reason:'ظرف أسري طارئ',note:'',status:'active',startMonth:addM(thisYM,-2),paid:2,createdAt:Date.now()-75*864e5,history:[{by:'الطالب',act:'قدّم الطلب',at:Date.now()-75*864e5},{by:'الإدارة المالية',act:'اعتمدت وصرفت المبلغ',at:Date.now()-68*864e5}]},
+ {id:'s5',ref:'1448-1901',name:'خالد فهد الغامدي',sid:'441100728',gender:'طالب',college:'الاقتصاد والعلوم الإدارية',level:7,gpa:3.1,phone:'0567778899',stipend:840,amount:900,months:3,reason:'علاج',note:'',status:'closed',startMonth:addM(thisYM,-4),paid:3,createdAt:Date.now()-130*864e5,history:[{by:'الطالب',act:'قدّم الطلب',at:Date.now()-130*864e5},{by:'الإدارة المالية',act:'أغلقت السلفة بعد السداد الكامل',at:Date.now()-20*864e5}]},
+ {id:'s6',ref:'1448-2012',name:'سارة خالد المطيري',sid:'445200144',gender:'طالبة',college:'أصول الدين',level:1,gpa:0,phone:'0558884433',stipend:840,amount:3000,months:5,reason:'أخرى',note:'',status:'rejected',paid:0,createdAt:Date.now()-30*864e5,history:[{by:'الطالب',act:'قدّم الطلب',at:Date.now()-30*864e5},{by:'المشرف',act:'رفض الطلب',note:'المستوى الأول، والقسط يتجاوز 30% من المكافأة.',at:Date.now()-29*864e5}]}
+];
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)}
+function setSync(k){const d=$('#dot'),s=$('#sync');d.className='dot'+(k==='live'?' live':k==='err'?' err':'');
+ s.textContent={live:'متصل — البيانات مشتركة',preview:'وضع المعاينة — لا تُحفظ البيانات',slow:'تعذّر الاتصال بعد، قد تكون البيانات قديمة',err:'انقطع الاتصال بالبيانات'}[k]||'جارٍ الاتصال…';
+ $('#sampleNote').textContent='الطلبات الستة الأولى بأسمائها بيانات تجريبية للعرض.'}
+
+function checks(l){
+ const remain=(8-l.level+1)*4;const other=LOANS.some(x=>x.sid===l.sid&&x.id!==l.id&&['pending_sup','pending_data','pending_fin','active'].includes(x.status));
+ const p=inst(l)/l.stipend;
+ return[[l.level>=2,'أتمّ فصلًا دراسيًا على الأقل (المستوى '+l.level+')'],[Number(l.gpa)>=2,'المعدل التراكمي '+Number(l.gpa).toFixed(2)+' من 5 (الحد 2.00)'],
+ [!other,other?'لديه سلفة أخرى قائمة أو تحت الإجراء':'لا توجد سلفة أخرى قائمة'],[p<=.3,'القسط '+Math.round(p*100)+'% من المكافأة (الحد 30%)'],
+ [l.months<=remain,'مدة السداد '+l.months+' أشهر ضمن المدة الدراسية المتبقية (~'+remain+' شهرًا)'],[l.amount>=500&&l.amount<=3000,'المبلغ '+fmt(l.amount)+' ر.س ضمن الحد']];
+}
+function steps(l){const cur=STEP[l.status]||0;const names=['تقديم الطلب','تحقق المشرف','وحدة البيانات','الاعتماد والصرف','السداد'];
+ let rejAt=0;if(l.status==='rejected'){const h=[...(l.history||[])].reverse().find(x=>/رفض/.test(x.act));rejAt={المشرف:2,'وحدة البيانات':3,'الإدارة المالية':4}[h?.by]||2}
+ return'<ol class="steps">'+names.map((n,i)=>{const k=i+1;let c='';if(rejAt){c=k<rejAt?'done':k===rejAt?'rej':''}else c=k<cur||l.status==='closed'?'done':k===cur?'cur':'';if(k===1&&!rejAt)c='done';return'<li class="'+c+'">'+n+'</li>'}).join('')+'</ol>'}
+function schedule(l){if(!l.startMonth)return'';const a=inst(l);let rows='';for(let i=0;i<l.months;i++){const v=i===l.months-1?lastInst(l):a;rows+='<tr><td>'+(i+1)+'</td><td>'+esc(mLabel(addM(l.startMonth,i)))+'</td><td class="n num">'+fmt(v)+' ر.س</td><td>'+(i<(l.paid||0)?'<span class="pill closed">خُصم</span>':'<span class="pill">مجدول</span>')+'</td></tr>'}
+ return'<table class="stack"><thead><tr><th>القسط</th><th>الشهر</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>'+rows+'</tbody></table>'}
+const pill=s=>'<span class="pill '+(s==='active'?'active':s==='closed'?'closed':s==='rejected'?'rejected':'')+'">'+esc(ST[s]||s)+'</span>';
+function hist(l){return'<div class="hist">'+(l.history||[]).map(h=>'<div><b>'+esc(h.by)+'</b> — '+esc(h.act)+(h.note?'<br>'+esc(h.note):'')+'<small>'+esc(dstr(h.at))+'</small></div>').join('')+'</div>'}
+
+/* ---------- calculator ---------- */
+function renderCalc(){
+ const a=calc.amt,m=calc.mon,s=calc.stip,i=Math.ceil(a/m),last=a-i*(m-1),p=i/s;
+ $('#amtV').textContent=fmt(a);$('#monV').textContent=m;$('#inst').textContent=fmt(i);
+ $('#instNote').textContent=last!==i?'القسط الأخير '+fmt(last)+' ر.س':'أقساط متساوية';
+ $('#rS').textContent=fmt(s)+' ر.س';$('#rI').textContent='−'+fmt(i)+' ر.س';$('#rN').textContent=fmt(s-i)+' ر.س';
+ $('#barI').style.width=Math.min(100,p*100)+'%';$('#pct').textContent=Math.round(p*100)+'%';
+ $('#slipStart').textContent='يبدأ غالبًا '+mLabel(addM(nextYM,1));
+ let ms='';for(let k=0;k<m;k++)ms+='<span>'+esc(mLabel(addM(nextYM,k+1)))+'</span>';$('#monList').innerHTML=ms;
+ const st=$('#calcStatus');
+ if(p<=.3){st.className='status ok';st.textContent='ضمن الحد المسموح، ويبقى لك '+fmt(s-i)+' ر.س كل شهر.'}
+ else{const need=Math.ceil(a/(s*.3));st.className='status no';st.textContent=need<=10?'القسط يتجاوز 30% من المكافأة. اختر '+need+' أشهر أو أكثر، أو خفّض المبلغ.':'المبلغ أعلى مما تسمح به مكافأتك. الحد الأعلى لك '+fmt(Math.floor(s*.3)*10)+' ر.س على 10 أشهر.'}
+}
+$('#amt').addEventListener('input',e=>{calc.amt=+e.target.value;renderCalc()});
+$('#mon').addEventListener('input',e=>{calc.mon=+e.target.value;renderCalc()});
+$('#stipSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;calc.stip=+b.dataset.s;for(const x of $('#stipSeg').children)x.setAttribute('aria-pressed',x===b);renderCalc()});
+$('#fCollege').innerHTML=COLLEGES.map(c=>'<option>'+c+'</option>').join('');
+$('#fLevel').innerHTML=[1,2,3,4,5,6,7,8].map(n=>'<option value="'+n+'"'+(n===3?' selected':'')+'>المستوى '+n+'</option>').join('');
+
+$('#applyForm').addEventListener('submit',async e=>{e.preventDefault();
+ const v=id=>$('#'+id).value.trim();const sid=v('fSid'),name=v('fName'),phone=v('fPhone'),gpa=parseFloat(v('fGpa'));
+ if(name.split(/\s+/).length<3)return toast('اكتب الاسم ثلاثيًا على الأقل');
+ if(!/^\d{9}$/.test(sid))return toast('الرقم الجامعي 9 أرقام');
+ if(!(gpa>=0&&gpa<=5))return toast('المعدل بين 0 و5');
+ if(!/^05\d{8}$/.test(phone))return toast('رقم الجوال يبدأ بـ 05 ومن 10 أرقام');
+ if(!$('#c1').checked||!$('#c2').checked)return toast('يلزم الموافقة على الإقرارين');
+ if(Math.ceil(calc.amt/calc.mon)/calc.stip>.3)return toast('القسط يتجاوز 30% من المكافأة، عدّل الحاسبة');
+ if(LOANS.some(x=>x.sid===sid&&['pending_sup','pending_data','pending_fin','active'].includes(x.status)))return toast('لديك سلفة قائمة أو طلب تحت الإجراء');
+ const id='L'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const l={id,ref:'1448-'+String(Math.floor(1000+Math.random()*9000)),name,sid,phone,gender:v('fGender'),college:v('fCollege'),level:+v('fLevel'),gpa,stipend:calc.stip,amount:calc.amt,months:calc.mon,reason:v('fReason'),note:v('fNote'),status:'pending_sup',paid:0,createdAt:Date.now(),history:[{by:'الطالب',act:'قدّم الطلب',at:Date.now()}]};
+ if(await save(l)){$('#applyForm').reset();$('#fLevel').value='3';
+  $('#successBox').innerHTML='<div class="tcard success" style="margin:0 0 14px"><h3 style="margin:0">وصل طلبك</h3><p style="margin:6px 0 0">رقم الطلب <b class="num">'+esc(l.ref)+'</b>. سيصلك القرار بعد مراجعة المشرف ووحدة البيانات والإدارة المالية.</p></div>';
+  $('#trackSid').value=sid;renderTrack();toast('تم إرسال الطلب')}});
+function renderTrack(){const sid=$('#trackSid').value.trim();const out=$('#trackOut');if(!sid){out.innerHTML='<p class="note">طلباتك وحالتها وجدول أقساطها تظهر هنا.</p>';return}
+ const mine=LOANS.filter(x=>x.sid===sid).sort((a,b)=>b.createdAt-a.createdAt);
+ if(!mine.length){out.innerHTML='<div class="empty" style="margin-top:14px">لا توجد طلبات بهذا الرقم.</div>';return}
+ out.innerHTML=mine.map(l=>'<div class="tcard"><div class="h"><b>طلب <span class="num">'+esc(l.ref)+'</span></b>'+pill(l.status)+'</div><div class="note"><span class="num">'+fmt(l.amount)+' ر.س</span> على '+esc(l.months)+' أشهر — قسط <span class="num">'+fmt(inst(l))+' ر.س</span></div>'+steps(l)
+  +(l.status==='rejected'?'<p class="status no">'+esc(([...(l.history||[])].reverse().find(h=>h.note)||{}).note||'رُفض الطلب')+'</p>':'')
+  +(l.startMonth&&['active','closed','pending_fin'].includes(l.status)?'<details'+(l.status==='active'?' open':'')+'><summary style="cursor:pointer;min-height:36px">جدول الأقساط</summary>'+schedule(l)+'</details>':'')+'</div>').join('')}
+$('#trackBtn').addEventListener('click',renderTrack);$('#trackSid').addEventListener('keydown',e=>{if(e.key==='Enter')renderTrack()});
+
+/* ---------- staff ---------- */
+function kpis(role){const by=s=>LOANS.filter(x=>x.status===s);const act=by('active');
+ const out=act.reduce((s,l)=>s+l.amount-Math.min(l.amount,(l.paid||0)*inst(l)),0);
+ const disbursed=LOANS.filter(x=>['active','closed'].includes(x.status)).reduce((s,l)=>s+l.amount,0);
+ return'<div class="kpis"><div class="kpi"><b class="num">'+by(ROLE[role].st).length+'</b><span>بانتظار '+esc(ROLE[role].name)+'</span></div><div class="kpi"><b class="num">'+(by('pending_sup').length+by('pending_data').length+by('pending_fin').length)+'</b><span>كل الطلبات تحت الإجراء</span></div><div class="kpi"><b class="num">'+fmt(out)+'</b><span>رصيد السلف القائمة (ر.س)</span></div><div class="kpi"><b class="num">'+fmt(disbursed)+'</b><span>إجمالي المصروف (ر.س)</span></div></div>'}
+function renderStaff(){
+ if(!ROLE[view])return;const R=ROLE[view],wrap=$('#staff');
+ const keepNote=$('#actNote')?.value||'',keepStart=$('#startM')?.value,keepChecks=[...document.querySelectorAll('.cf')].map(c=>c.checked);
+ const t=tab[view]||'in';
+ let list=t==='in'?LOANS.filter(x=>x.status===R.st):t==='act'?LOANS.filter(x=>x.status==='active'):LOANS.slice();
+ list.sort((a,b)=>t==='in'?a.createdAt-b.createdAt:b.createdAt-a.createdAt);
+ if(t==='act'){wrap.innerHTML='<div class="sec-h"><h2>'+esc(R.name)+'</h2></div>'+kpis(view)+tabsHtml(t)+activeTable(list);return}
+ if(!list.find(x=>x.id===sel[view]))sel[view]=list[0]?.id;
+ const l=list.find(x=>x.id===sel[view]);
+ wrap.innerHTML='<div class="sec-h"><h2>'+esc(R.name)+'</h2><span class="note">'+(t==='in'?'الأقدم أولًا':'كل الطلبات')+'</span></div>'+kpis(view)+tabsHtml(t)
+ +'<div class="desk"><div class="queue">'+(list.length?list.map(x=>'<button class="qi" data-sel="'+esc(x.id)+'" aria-current="'+(x.id===sel[view])+'"><div class="r"><span class="num">'+esc(x.ref)+'</span><span>'+esc(dstr(x.createdAt))+'</span></div><strong>'+esc(x.name)+'</strong><div class="r"><span>'+esc(x.college)+'</span><span class="num">'+fmt(x.amount)+' ر.س</span></div>'+(t==='all'?'<div>'+pill(x.status)+'</div>':'')+'</button>').join(''):'<div class="empty">لا توجد طلبات بانتظارك الآن.</div>')+'</div>'
+ +'<div class="panel">'+(l?detail(l,R):'<div class="empty">اختر طلبًا من القائمة.</div>')+'</div></div>';
+ if($('#actNote'))$('#actNote').value=keepNote;if(keepStart&&$('#startM'))$('#startM').value=keepStart;
+ document.querySelectorAll('.cf').forEach((c,i)=>c.checked=!!keepChecks[i]);
+}
+function tabsHtml(t){return'<div class="tabs" role="group" aria-label="تصفية"><button data-tab="in" aria-pressed="'+(t==='in')+'">الوارد</button><button data-tab="all" aria-pressed="'+(t==='all')+'">كل الطلبات</button>'+(view==='finance'?'<button data-tab="act" aria-pressed="'+(t==='act')+'">السلف القائمة والسداد</button>':'')+'</div>'}
+function detail(l,R){
+ const c=checks(l),mine=l.status===R.st,p=Math.round(inst(l)/l.stipend*100);
+ let h='<div class="tcard" style="margin:0;border:0;padding:0"><div class="h"><h2 style="font-size:24px">'+esc(l.name)+'</h2>'+pill(l.status)+'</div><div class="note">'+esc(l.gender)+' — '+esc(l.college)+' — الرقم الجامعي <span class="num">'+esc(l.sid)+'</span> — جوال <span class="num">'+esc(l.phone)+'</span></div></div>'
+ +'<div class="facts"><div><span>المبلغ</span><b class="num">'+fmt(l.amount)+' ر.س</b></div><div><span>المدة</span><b>'+esc(l.months)+' أشهر</b></div><div><span>القسط</span><b class="num">'+fmt(inst(l))+' ر.س ('+p+'%)</b></div><div><span>المكافأة</span><b class="num">'+fmt(l.stipend)+' ر.س</b></div><div><span>المستوى / المعدل</span><b class="num">'+esc(l.level)+' / '+Number(l.gpa).toFixed(2)+'</b></div><div><span>السبب</span><b>'+esc(l.reason)+'</b></div></div>'
+ +(l.note?'<p style="margin:0 0 8px">'+esc(l.note)+'</p>':'')+steps(l)
+ +'<h3>التحقق الآلي من الأهلية</h3><ul class="chk">'+c.map(([ok,t])=>'<li class="'+(ok?'':'x')+'">'+esc(t)+'</li>').join('')+'</ul>';
+ if(mine){
+  h+='<h3>إجراء '+esc(R.name)+'</h3>'+R.confirm.map(t=>'<label class="check"><input type="checkbox" class="cf"><span>'+esc(t)+'</span></label>').join('');
+  if(view==='data'){let o='';for(let k=1;k<=4;k++){const ym=addM(thisYM,k);o+='<option value="'+ym+'">'+mLabel(ym)+'</option>'}h+='<div class="field"><label for="startM">شهر بدء الخصم من المكافأة</label><select id="startM">'+o+'</select></div>'}
+  if(view==='finance'&&l.startMonth)h+='<p class="note">بدء الخصم: '+esc(mLabel(l.startMonth))+'</p>';
+  h+='<div class="field"><label for="actNote">ملاحظة (إلزامية عند الرفض)</label><textarea id="actNote" maxlength="300"></textarea></div><div class="actions"><button class="btn ok" data-do="approve" data-id="'+esc(l.id)+'">'+esc(R.act)+'</button><button class="btn red" data-do="reject" data-id="'+esc(l.id)+'">رفض الطلب</button></div>';
+  if(c.some(x=>!x[0]))h+='<p class="status no">تنبيه: لم يستوفِ الطلب كل الشروط الآلية.</p>';
+ }
+ if(l.startMonth&&['active','closed','pending_fin'].includes(l.status))h+='<h3>جدول الأقساط</h3>'+schedule(l);
+ return h+'<h3>سجل الطلب</h3>'+hist(l);
+}
+function activeTable(list){if(!list.length)return'<div class="empty">لا توجد سلف قائمة.</div>';
+ return'<div class="panel"><table class="stack"><thead><tr><th>الطالب/ـة</th><th>المبلغ</th><th>القسط</th><th>المسدد</th><th>المتبقي</th><th>الشهر القادم</th><th>إجراء</th></tr></thead><tbody>'+list.map(l=>{const paidAmt=Math.min(l.amount,(l.paid||0)*inst(l)),rem=l.amount-paidAmt;
+ return'<tr><td><b>'+esc(l.name)+'</b><br><span class="note num">'+esc(l.ref)+'</span></td><td class="n num">'+fmt(l.amount)+'</td><td class="n num">'+fmt(inst(l))+'</td><td><div class="prog"><i style="width:'+Math.round(paidAmt/l.amount*100)+'%"></i></div><span class="note">'+esc(l.paid||0)+' من '+esc(l.months)+'</span></td><td class="n num">'+fmt(rem)+'</td><td>'+esc(mLabel(addM(l.startMonth,l.paid||0)))+'</td><td><div class="actions" style="margin:0"><button class="btn" data-do="deduct" data-id="'+esc(l.id)+'">تسجيل خصم الشهر</button><button class="btn ghost" data-do="payoff" data-id="'+esc(l.id)+'">سداد مبكر</button></div></td></tr>'}).join('')+'</tbody></table></div>'}
+
+document.addEventListener('click',async e=>{
+ const q=e.target.closest('[data-sel]');if(q){sel[view]=q.dataset.sel;$('#staff').innerHTML='';renderStaff();return}
+ const tb=e.target.closest('[data-tab]');if(tb){tab[view]=tb.dataset.tab;$('#staff').innerHTML='';renderStaff();return}
+ const b=e.target.closest('[data-do]');if(!b)return;
+ const l0=LOANS.find(x=>x.id===b.dataset.id);if(!l0)return;const l=JSON.parse(JSON.stringify(l0));const R=ROLE[view];const note=($('#actNote')?.value||'').trim();const at=Date.now();l.history=l.history||[];
+ if(b.dataset.do==='approve'){if([...document.querySelectorAll('.cf')].some(c=>!c.checked))return toast('أكمل التأكيدات قبل الاعتماد');
+  if(view==='data'){l.startMonth=$('#startM').value}
+  l.status=R.next;l.history.push({by:R.name,act:view==='finance'?'اعتمدت وصرفت المبلغ':view==='data'?'دقّقت وأحالت':'اعتمد الأهلية',note:view==='data'?(note?note+' — ':'')+'بدء الخصم '+mLabel(l.startMonth):note,at})}
+ else if(b.dataset.do==='reject'){if(!note)return toast('اكتب سبب الرفض في الملاحظة');l.status='rejected';l.history.push({by:R.name,act:'رفض الطلب',note,at})}
+ else if(b.dataset.do==='deduct'){l.paid=(l.paid||0)+1;l.history.push({by:'الإدارة المالية',act:'خُصم القسط '+l.paid+' من مكافأة '+mLabel(addM(l.startMonth,l.paid-1)),at});if(l.paid>=l.months){l.status='closed';l.history.push({by:'الإدارة المالية',act:'أغلقت السلفة بعد السداد الكامل',at})}}
+ else if(b.dataset.do==='payoff'){const rem=l.amount-Math.min(l.amount,(l.paid||0)*inst(l));l.paid=l.months;l.status='closed';l.history.push({by:'الإدارة المالية',act:'سداد مبكر للمتبقي '+fmt(rem)+' ر.س وإغلاق السلفة',at})}
+ b.disabled=true;if(await save(l))toast(l.status==='rejected'?'رُفض الطلب':'تم الحفظ');b.disabled=false;
+});
+
+/* ---------- store ---------- */
+async function save(l){const body=JSON.parse(JSON.stringify(l));delete body.id;
+ if(db){try{await db.collection('loans').doc(l.id).set(body);return true}catch(err){toast(err?.code==='invalid_argument'?'ليست لديك صلاحية الحفظ في هذه المنصة':'تعذّر الحفظ، حاول مجددًا');return false}}
+ const i=LOANS.findIndex(x=>x.id===l.id);if(i<0)LOANS.unshift(l);else LOANS[i]=l;renderAll();return true}
+
+function renderAll(){
+ const c=s=>LOANS.filter(x=>x.status===s).length;$('#b-sup').textContent=c('pending_sup');$('#b-data').textContent=c('pending_data');$('#b-fin').textContent=c('pending_fin');
+ if(view==='student')renderTrack();else renderStaff();
+}
+function route(){const h=location.hash.slice(1);view=['student','supervisor','data','finance','terms'].includes(h)?h:'student';
+ document.querySelectorAll('nav.roles a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===view?'page':'false'));
+ $('#v-student').classList.toggle('on',view==='student');$('#v-terms').classList.toggle('on',view==='terms');$('#v-staff').classList.toggle('on',!!ROLE[view]);$('#staff').innerHTML='';renderAll()}
+window.addEventListener('hashchange',route);
+
+renderCalc();route();
+(async()=>{
+ try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
+ if(!db){LOANS=SAMPLE.map(x=>JSON.parse(JSON.stringify(x)));setSync('preview');renderAll();return}
+ const timer=setTimeout(()=>setSync('slow'),10000);
+ db.collection('loans').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(timer);setSync('live')}
+  LOANS=s.docs.map(d=>Object.assign({id:d.id},d.data()));renderAll()},
+  err=>{clearTimeout(timer);setSync('err')});
+})();
+}
+</script>
+</body>
+</html>
