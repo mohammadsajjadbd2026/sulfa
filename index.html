@@ -142,6 +142,32 @@ td.n{text-align:end}
 .toast.on{opacity:1;transform:none}
 .success{border:2px solid var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
 footer{color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)}
+/* nav row + auth */
+.navrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap-reverse;margin-top:22px;position:relative}
+.navrow nav.roles{margin-top:0}
+.auth{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:10px}
+.abtn{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-weight:600;cursor:pointer;font-size:15px}
+.abtn:hover{background:rgba(255,255,255,.16)}
+.abtn.gold{background:var(--gold);border-color:var(--gold);color:#1b1200}.abtn.gold:hover{background:#e8ab40}
+.me{display:flex;align-items:center;gap:10px;color:#fff}.me b{display:block;font-size:15px;line-height:1.2}.me small{color:#c6d8ee;font-size:12.5px}
+.me .av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#1b1200;display:grid;place-items:center;font:700 16px "Reem Kufi"}
+/* equal calculator boxes */
+.calc.eq{align-items:stretch}
+.calc.eq>.panel{display:flex;flex-direction:column}
+.calc.eq>.panel .rule{margin-top:auto}
+.rule{display:flex;gap:10px;align-items:flex-start;background:var(--sky);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mut)}
+.rule svg{width:20px;height:20px;flex:none;color:var(--blue);margin-top:2px}
+/* how it works */
+.howlist{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:0;position:relative}
+.howlist li{display:flex;gap:16px;align-items:flex-start;position:relative;padding-bottom:18px}
+.howlist li:last-child{padding-bottom:0}
+.howlist li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:27px;top:58px;bottom:2px;border-inline-start:2px dashed var(--line)}
+.howlist .ico{width:56px;height:56px;flex:none;border-radius:16px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 4px 14px -8px rgba(11,47,87,.35)}
+.howlist .ico svg{width:38px;height:38px}
+.howlist b{display:block;font-family:"Reem Kufi";font-weight:600;font-size:17px;color:var(--blue);margin-top:4px}
+.howlist .note{font-size:14px}
+[hidden]{display:none!important}
+main a:not(.btn){color:var(--blue);font-weight:600;text-underline-offset:3px}
 /* login + session */
 .who{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--sky);border-radius:14px;padding:12px 18px;margin-bottom:18px}
 .who .av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:600 16px "Reem Kufi";flex:none}
@@ -171,21 +197,21 @@ input[readonly]{background:var(--sky);color:var(--mut)}
       <div><h1>سلفة</h1><p>قرض حسن لطلاب وطالبات جامعة الإمام، يُسدَّد من المكافأة الشهرية</p></div>
       <div class="meta"><span class="chip"><span class="dot" id="dot"></span><span id="sync">جارٍ الاتصال…</span></span><span class="chip">نموذج مقترح غير رسمي</span></div>
     </div>
-    <nav class="roles" aria-label="الأدوار">
-      <a href="#student" data-v="student">الطالب/ـة</a>
-      <a href="#supervisor" data-v="supervisor">المشرف <span class="badge num" id="b-sup">0</span></a>
-      <a href="#data" data-v="data">وحدة البيانات <span class="badge num" id="b-data">0</span></a>
-      <a href="#finance" data-v="finance">الإدارة المالية <span class="badge num" id="b-fin">0</span></a>
-      <a href="#terms" data-v="terms">الشروط والسداد</a>
-    </nav>
+    <div class="navrow">
+      <nav class="roles" id="nav" aria-label="القائمة"></nav>
+      <div class="auth" id="authBox"></div>
+    </div>
   </div>
 </header>
 
 <main>
-<!-- STUDENT -->
+<!-- STUDENT AREA (public home + student pages) -->
 <section class="view band" id="v-student"><div class="wrap">
-  <div class="sec-h"><div><h2>احسب سلفتك قبل أن تقدّم</h2><p class="note">بلا فوائد ولا رسوم. يُقتطع القسط من مكافأتك الشهرية مباشرة.</p></div></div>
-  <div class="calc">
+
+  <!-- calculator: home + apply -->
+  <div id="calcBlock">
+  <div class="sec-h"><div><h2 id="calcTitle">احسب سلفتك قبل أن تقدّم</h2><p class="note">بلا فوائد ولا رسوم. يُقتطع القسط من مكافأتك الشهرية مباشرة.</p></div></div>
+  <div class="calc eq">
     <div class="panel">
       <div class="field"><span class="lbl">مكافأتك الشهرية</span>
         <div class="seg" id="stipSeg"><button type="button" data-s="840" aria-pressed="true">840 ر.س — الكليات النظرية</button><button type="button" data-s="990" aria-pressed="false">990 ر.س — الكليات العلمية</button></div></div>
@@ -193,7 +219,7 @@ input[readonly]{background:var(--sky);color:var(--mut)}
         <input type="range" id="amt" min="500" max="3000" step="100" value="1500"><div class="rangeval note"><span>500</span><span>3000</span></div></div>
       <div class="field"><div class="rangeval"><label for="mon">مدة السداد</label><span class="num"><span id="monV">6</span> أشهر</span></div>
         <input type="range" id="mon" min="3" max="10" step="1" value="6"><div class="rangeval note"><span>3 أشهر</span><span>10 أشهر</span></div></div>
-      <p class="note" style="margin:0">الحد الأعلى للقسط 30% من المكافأة، ولا تُقبل سلفة جديدة قبل سداد السابقة.</p>
+      <div class="rule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>الحد الأعلى للقسط 30% من المكافأة، ولا تُقبل سلفة جديدة قبل سداد السابقة.</span></div>
     </div>
     <div class="slip" aria-live="polite">
       <div class="hd"><span>إشعار المكافأة الشهرية بعد السلفة</span><span id="slipStart"></span></div>
@@ -210,8 +236,10 @@ input[readonly]{background:var(--sky);color:var(--mut)}
       <div class="status" id="calcStatus"></div>
     </div>
   </div>
+  </div>
 
-  <div class="calc" id="loginGate" style="margin-top:clamp(28px,4vw,48px)">
+  <!-- HOME (public): login + how it works -->
+  <div class="calc" id="homeRow" style="margin-top:clamp(28px,4vw,48px)">
     <form class="panel login" id="loginForm" novalidate>
       <h2>دخول الطالب/ـة</h2>
       <p class="note" style="margin-top:0">ادخل برقمك الجامعي لتقديم طلب سلفة ومتابعة طلباتك وأقساطك.</p>
@@ -220,54 +248,80 @@ input[readonly]{background:var(--sky);color:var(--mut)}
       <p class="note">في هذا النموذج يكفي الرقم الجامعي للدخول. في التشغيل الفعلي يُربط الدخول بنظام الدخول الموحد للجامعة (الرقم الجامعي وكلمة المرور ورمز التحقق).</p>
       <p class="note" style="margin-bottom:0">للتجربة: <button type="button" class="btn ghost" data-demo="443200310" style="min-height:34px;padding:2px 12px">443200310</button> طالبة لديها سلفة قائمة.</p>
     </form>
-    <div class="panel">
-      <h2 style="font-size:24px">بعد الدخول</h2>
-      <ul class="perks">
-        <li><i>1</i><span><b>طلب سلفة ببياناتك</b><span class="note">يُعبّأ رقمك الجامعي تلقائيًا، وتُحفظ بياناتك وحسابك البنكي للطلبات القادمة.</span></span></li>
-        <li><i>2</i><span><b>متابعة الطلب خطوة بخطوة</b><span class="note">من المشرف إلى وحدة البيانات إلى الإدارة المالية.</span></span></li>
-        <li><i>3</i><span><b>جدول أقساطك</b><span class="note">ما خُصم من مكافأتك وما بقي، شهرًا بشهر.</span></span></li>
-      </ul>
+    <div class="panel how">
+      <h2 style="font-size:24px">طريقة الحصول على السلفة</h2>
+      <p class="note" style="margin-top:2px">خمس خطوات، من الطلب إلى آخر قسط.</p>
+      <ol class="howlist">
+        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="5" fill="#eaf2fb" stroke="#114a86" stroke-width="2.4"/><path d="M16 16h16M16 23h16M16 30h9" stroke="#114a86" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="36" r="8" fill="#d99a2b"/><path d="M31.5 36l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>قدّم طلبك</b><span class="note">احسب السلفة، وأكمل بياناتك وحسابك البنكي، ثم أرسل الطلب.</span></span></li>
+        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="17" r="8" fill="#eaf2fb" stroke="#114a86" stroke-width="2.4"/><path d="M6 41c1.5-8 7-12 14-12s12.5 4 14 12" fill="#eaf2fb" stroke="#114a86" stroke-width="2.4" stroke-linecap="round"/><path d="M34 12l9 3v6c0 5-4 8-9 10-5-2-9-5-9-10v-6z" fill="#d99a2b"/><path d="M30.5 20.5l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>يتحقق المشرف</b><span class="note">من انتظامك وأهليتك ومبرر الحاجة.</span></span></li>
+        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="22" cy="11" rx="14" ry="5" fill="#eaf2fb" stroke="#114a86" stroke-width="2.4"/><path d="M8 11v22c0 2.8 6.3 5 14 5" fill="none" stroke="#114a86" stroke-width="2.4"/><path d="M36 11v9M8 22c0 2.8 6.3 5 14 5" fill="none" stroke="#114a86" stroke-width="2.4"/><circle cx="35" cy="35" r="9" fill="#d99a2b"/><path d="M35 30v5l3 2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span><span><b>تطابق وحدة البيانات</b><span class="note">بياناتك مع سجل المكافآت، وتحدد شهر بدء الخصم.</span></span></li>
+        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="13" width="38" height="24" rx="5" fill="#eaf2fb" stroke="#114a86" stroke-width="2.4"/><circle cx="24" cy="25" r="6" fill="#d99a2b"/><path d="M5 20h38" stroke="#114a86" stroke-width="2.4"/><path d="M11 31h6M31 31h6" stroke="#114a86" stroke-width="2.4" stroke-linecap="round"/></svg></span><span><b>تعتمد الإدارة المالية</b><span class="note">وتصرف المبلغ على حسابك البنكي.</span></span></li>
+        <li><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="32" rx="5" fill="#eaf2fb" stroke="#114a86" stroke-width="2.4"/><path d="M6 18h36M16 5v8M32 5v8" stroke="#114a86" stroke-width="2.4" stroke-linecap="round"/><path d="M13 26h5M21.5 26h5M30 26h5M13 33h5M21.5 33h5" stroke="#114a86" stroke-width="2.4" stroke-linecap="round"/><circle cx="33" cy="33" r="5" fill="#d99a2b"/></svg></span><span><b>تُسدَّد من المكافأة</b><span class="note">قسط شهري ثابت حتى الإغلاق، مع إمكان السداد المبكر.</span></span></li>
+      </ol>
     </div>
   </div>
 
-  <div id="applyRow" hidden style="margin-top:clamp(28px,4vw,48px)">
-  <div class="who"><div class="id"><span class="av" id="whoAv">ط</span><div><b id="whoName">الطالب/ـة</b><div class="note">الرقم الجامعي <span class="num" id="whoSid"></span></div></div></div><button class="btn ghost" type="button" id="logoutBtn">تسجيل الخروج</button></div>
-  <div class="calc">
+  <!-- APPLY (student) -->
+  <div class="calc" id="applyRow" style="margin-top:clamp(28px,4vw,48px)">
     <form class="panel" id="applyForm" novalidate>
       <h2 style="font-size:26px;margin-bottom:4px">طلب سلفة</h2>
-      <p class="note" style="margin-top:0">المبلغ والمدة من الحاسبة أعلاه.</p>
-      <div class="grid2">
-        <div class="field"><label for="fName">الاسم الرباعي</label><input type="text" id="fName" autocomplete="name" required></div>
-        <div class="field"><label for="fSid">الرقم الجامعي</label><input type="text" id="fSid" inputmode="numeric" maxlength="9" readonly></div>
-        <div class="field"><label for="fGender">الطالب/ـة</label><select id="fGender"><option value="طالب">طالب</option><option value="طالبة">طالبة</option></select></div>
-        <div class="field"><label for="fCollege">الكلية</label><select id="fCollege"></select></div>
-        <div class="field"><label for="fLevel">المستوى الدراسي</label><select id="fLevel"></select></div>
-        <div class="field"><label for="fGpa">المعدل التراكمي (من 5)</label><input type="number" id="fGpa" step="0.01" min="0" max="5" inputmode="decimal" required></div>
-        <div class="field"><label for="fPhone">رقم الجوال</label><input type="tel" id="fPhone" placeholder="05xxxxxxxx" maxlength="10" required></div>
-        <div class="field"><label for="fReason">سبب الحاجة</label><select id="fReason"><option>رسوم سكن أو إيجار</option><option>مواصلات</option><option>كتب وأجهزة دراسية</option><option>ظرف أسري طارئ</option><option>علاج</option><option>أخرى</option></select></div>
-      </div>
+      <p class="note" style="margin-top:0">المبلغ والمدة من الحاسبة أعلاه، وبياناتك من صفحة «بياناتي».</p>
+      <div class="field"><label for="fReason">سبب الحاجة</label><select id="fReason"><option>رسوم سكن أو إيجار</option><option>مواصلات</option><option>كتب وأجهزة دراسية</option><option>ظرف أسري طارئ</option><option>علاج</option><option>أخرى</option></select></div>
       <div class="field"><label for="fNote">توضيح مختصر</label><textarea id="fNote" maxlength="400"></textarea></div>
-      <h3 style="margin-top:6px">الحساب البنكي لصرف السلفة</h3>
-      <div class="grid2">
-        <div class="field span2"><label for="fIban">رقم الآيبان (IBAN)</label><input type="text" id="fIban" class="ltr" dir="ltr" maxlength="29" placeholder="SA00 0000 0000 0000 0000 0000" autocomplete="off" spellcheck="false"><div class="hint note" id="ibanHint">24 خانة تبدأ بـ SA.</div></div>
-        <div class="field"><label for="fBank">البنك</label><select id="fBank"></select></div>
-        <div class="field"><label for="fHolder">اسم صاحب الحساب</label><input type="text" id="fHolder" placeholder="كما في البنك"></div>
-      </div>
-      <label class="check"><input type="checkbox" id="c3"><span>أقرّ بأن الحساب باسمي، وأن المبلغ يُصرف عليه.</span></label>
       <label class="check"><input type="checkbox" id="c1"><span>أوافق على اقتطاع القسط الشهري من مكافأتي حتى السداد الكامل.</span></label>
       <label class="check"><input type="checkbox" id="c2"><span>أتعهد بسداد المتبقي مباشرة إذا انقطعت المكافأة بتخرج أو انسحاب أو طي قيد، قبل إخلاء الطرف.</span></label>
       <div class="actions"><button class="btn" type="submit">إرسال الطلب</button></div>
     </form>
     <div>
       <div id="successBox"></div>
-      <div class="panel">
-        <h2 style="font-size:24px">تتبّع طلباتك</h2>
-        <input type="hidden" id="trackSid">
-        <div id="trackOut"></div>
-      </div>
+      <div class="panel" id="sumBox"></div>
     </div>
   </div>
+
+  <!-- STATUS (student) -->
+  <div id="statusRow">
+    <div class="sec-h"><div><h2>حالة طلبي</h2><p class="note">طلباتك وحالتها وجدول أقساطها.</p></div><a class="btn ghost" href="#apply" style="text-decoration:none;display:inline-flex;align-items:center">طلب جديد</a></div>
+    <input type="hidden" id="trackSid">
+    <div id="trackOut"></div>
   </div>
+
+  <!-- PROFILE (student) -->
+  <div id="profileRow">
+    <div class="sec-h"><div><h2>بياناتي</h2><p class="note">تُستعمل هذه البيانات في كل طلب تقدّمه.</p></div></div>
+    <form class="panel" id="profileForm" novalidate style="max-width:860px">
+      <h3 style="margin-top:0">البيانات الشخصية والدراسية</h3>
+      <div class="grid2">
+        <div class="field"><label for="fName">الاسم الرباعي</label><input type="text" id="fName" autocomplete="name"></div>
+        <div class="field"><label for="fSid">الرقم الجامعي</label><input type="text" id="fSid" maxlength="9" readonly></div>
+        <div class="field"><label for="fGender">الطالب/ـة</label><select id="fGender"><option value="طالب">طالب</option><option value="طالبة">طالبة</option></select></div>
+        <div class="field"><label for="fCollege">الكلية</label><select id="fCollege"></select></div>
+        <div class="field"><label for="fLevel">المستوى الدراسي</label><select id="fLevel"></select></div>
+        <div class="field"><label for="fGpa">المعدل التراكمي (من 5)</label><input type="number" id="fGpa" step="0.01" min="0" max="5" inputmode="decimal"></div>
+        <div class="field"><label for="fPhone">رقم الجوال</label><input type="tel" id="fPhone" placeholder="05xxxxxxxx" maxlength="10"></div>
+      </div>
+      <h3>الحساب البنكي لصرف السلفة</h3>
+      <div class="grid2">
+        <div class="field span2"><label for="fIban">رقم الآيبان (IBAN)</label><input type="text" id="fIban" class="ltr" dir="ltr" maxlength="29" placeholder="SA00 0000 0000 0000 0000 0000" autocomplete="off" spellcheck="false"><div class="hint note" id="ibanHint">24 خانة تبدأ بـ SA.</div></div>
+        <div class="field"><label for="fBank">البنك</label><select id="fBank"></select></div>
+        <div class="field"><label for="fHolder">اسم صاحب الحساب</label><input type="text" id="fHolder" placeholder="كما في البنك"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="c3"><span>أقرّ بأن الحساب باسمي، وأن المبلغ يُصرف عليه.</span></label>
+      <div class="actions"><button class="btn" type="submit">حفظ البيانات</button></div>
+    </form>
+  </div>
+</div></section>
+
+<!-- STAFF LOGIN -->
+<section class="view band" id="v-stafflogin"><div class="wrap">
+  <form class="panel login" id="staffForm" novalidate style="max-width:560px;margin:0 auto">
+    <h2>دخول الموظفين</h2>
+    <p class="note" style="margin-top:0">للمشرفين ووحدة البيانات والإدارة المالية.</p>
+    <div class="field"><span class="lbl">الجهة</span>
+      <div class="seg" id="roleSeg"><button type="button" data-r="supervisor" aria-pressed="true">المشرف</button><button type="button" data-r="data" aria-pressed="false">وحدة البيانات</button><button type="button" data-r="finance" aria-pressed="false">الإدارة المالية</button></div></div>
+    <div class="field"><label for="eNo">الرقم الوظيفي</label><input type="text" id="eNo" class="big-in" inputmode="numeric" maxlength="8" placeholder="مثال: 102030"></div>
+    <div class="actions"><button class="btn" type="submit" style="flex:1">دخول</button></div>
+    <p class="note" style="margin-bottom:0">في هذا النموذج يكفي أي رقم وظيفي من 4 أرقام فأكثر. في التشغيل الفعلي يُربط بحسابات الموظفين في الجامعة وصلاحياتهم.</p>
+  </form>
 </div></section>
 
 <!-- STAFF (shared template) -->
@@ -395,38 +449,41 @@ function renderCalc(){
 $('#amt').addEventListener('input',e=>{calc.amt=+e.target.value;renderCalc()});
 $('#mon').addEventListener('input',e=>{calc.mon=+e.target.value;renderCalc()});
 $('#stipSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;calc.stip=+b.dataset.s;for(const x of $('#stipSeg').children)x.setAttribute('aria-pressed',x===b);renderCalc()});
-$('#fCollege').innerHTML=COLLEGES.map(c=>'<option>'+c+'</option>').join('');
-$('#fLevel').innerHTML=[1,2,3,4,5,6,7,8].map(n=>'<option value="'+n+'"'+(n===3?' selected':'')+'>المستوى '+n+'</option>').join('');
-
+/* ---------- student: apply ---------- */
+const ACTIVE=['pending_sup','pending_data','pending_fin','active'];
+function profileMissing(p){const m=[];if(!p)return['بياناتك'];
+ if(!p.name||p.name.split(/\s+/).length<3)m.push('الاسم');if(!/^05\d{8}$/.test(p.phone||''))m.push('الجوال');
+ if(!(p.gpa>=0&&p.gpa<=5)||p.gpa===''||p.gpa===null)m.push('المعدل');if(!ibanOk(p.iban))m.push('الآيبان');if(!p.bank||!p.holder)m.push('البنك وصاحب الحساب');return m}
 $('#applyForm').addEventListener('submit',async e=>{e.preventDefault();
- const v=id=>$('#'+id).value.trim();const sid=v('fSid'),name=v('fName'),phone=v('fPhone'),gpa=parseFloat(v('fGpa'));
- if(name.split(/\s+/).length<3)return toast('اكتب الاسم ثلاثيًا على الأقل');
- if(!/^\d{9}$/.test(sid))return toast('الرقم الجامعي 9 أرقام');
- if(!(gpa>=0&&gpa<=5))return toast('المعدل بين 0 و5');
- if(!/^05\d{8}$/.test(phone))return toast('رقم الجوال يبدأ بـ 05 ومن 10 أرقام');
- const iban=ibanClean(v('fIban')),bank=v('fBank'),holder=v('fHolder');
- if(!ibanOk(iban))return toast('رقم الآيبان غير صحيح، تحقّق منه');
- if(!bank)return toast('اختر البنك');
- if(holder.split(/\s+/).length<2)return toast('اكتب اسم صاحب الحساب كما في البنك');
- if(!$('#c3').checked)return toast('يلزم الإقرار بأن الحساب باسمك');
+ if(!ME)return go('home');const sid=ME,p=profileFor(sid),miss=profileMissing(p);
+ if(miss.length){toast('أكمل بياناتك أولًا: '+miss.join('، '));return go('profile')}
  if(!$('#c1').checked||!$('#c2').checked)return toast('يلزم الموافقة على الإقرارين');
  if(Math.ceil(calc.amt/calc.mon)/calc.stip>.3)return toast('القسط يتجاوز 30% من المكافأة، عدّل الحاسبة');
- if(LOANS.some(x=>x.sid===sid&&['pending_sup','pending_data','pending_fin','active'].includes(x.status)))return toast('لديك سلفة قائمة أو طلب تحت الإجراء');
+ if(LOANS.some(x=>x.sid===sid&&ACTIVE.includes(x.status)))return toast('لديك سلفة قائمة أو طلب تحت الإجراء');
  const id='L'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- const l={id,ref:'1448-'+String(Math.floor(1000+Math.random()*9000)),name,sid,phone,gender:v('fGender'),college:v('fCollege'),level:+v('fLevel'),gpa,stipend:calc.stip,amount:calc.amt,months:calc.mon,reason:v('fReason'),note:v('fNote'),iban,bank,holder,status:'pending_sup',paid:0,createdAt:Date.now(),history:[{by:'الطالب',act:'قدّم الطلب',at:Date.now()}]};
- if(await save(l)){store.set('sulfa_profile_'+sid,{name,phone,gender:l.gender,college:l.college,level:l.level,gpa,iban,bank,holder});$('#applyForm').reset();fillForm();
-  $('#successBox').innerHTML='<div class="tcard success" style="margin:0 0 14px"><h3 style="margin:0">وصل طلبك</h3><p style="margin:6px 0 0">رقم الطلب <b class="num">'+esc(l.ref)+'</b>. سيصلك القرار بعد مراجعة المشرف ووحدة البيانات والإدارة المالية.</p></div>';
-  $('#trackSid').value=sid;renderTrack();toast('تم إرسال الطلب')}});
-function renderTrack(){const sid=$('#trackSid').value.trim();const out=$('#trackOut');if(!sid){out.innerHTML='<p class="note">طلباتك وحالتها وجدول أقساطها تظهر هنا.</p>';return}
+ const l={id,ref:'1448-'+String(Math.floor(1000+Math.random()*9000)),name:p.name,sid,phone:p.phone,gender:p.gender,college:p.college,level:+p.level,gpa:+p.gpa,stipend:calc.stip,amount:calc.amt,months:calc.mon,reason:$('#fReason').value,note:$('#fNote').value.trim(),iban:p.iban,bank:p.bank,holder:p.holder,status:'pending_sup',paid:0,createdAt:Date.now(),history:[{by:'الطالب',act:'قدّم الطلب',at:Date.now()}]};
+ if(await save(l)){$('#applyForm').reset();
+  $('#successBox').innerHTML='<div class="tcard success" style="margin:0 0 14px"><h3 style="margin:0">وصل طلبك</h3><p style="margin:6px 0 0">رقم الطلب <b class="num">'+esc(l.ref)+'</b>. تابع حالته من <a href="#status">حالة طلبي</a>.</p></div>';
+  toast('تم إرسال الطلب')}});
+function renderSummary(){const p=profileFor(ME),miss=profileMissing(p),box=$('#sumBox');
+ const cur=LOANS.filter(x=>x.sid===ME&&ACTIVE.includes(x.status))[0];
+ let h='<div class="h" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="font-size:22px">بيانات الطلب</h2><a href="#profile">تعديل</a></div>';
+ if(miss.length)h+='<p class="status no">بياناتك ناقصة: '+esc(miss.join('، '))+'. <a href="#profile">أكملها</a> قبل التقديم.</p>';
+ if(p)h+='<div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span>الاسم</span><b>'+esc(p.name||'—')+'</b></div><div><span>الرقم الجامعي</span><b class="num">'+esc(ME)+'</b></div><div><span>الكلية / المستوى</span><b>'+esc(p.college||'—')+' / '+esc(p.level||'—')+'</b></div><div><span>الجوال</span><b class="num">'+esc(p.phone||'—')+'</b></div><div style="grid-column:1/-1"><span>الحساب البنكي</span><b class="ltr" dir="ltr" style="display:block">'+esc(p.iban?ibanMask(p.iban):'—')+'</b><span>'+esc(p.bank||'')+'</span></div></div>';
+ if(cur)h+='<p class="status no">لديك طلب <span class="num">'+esc(cur.ref)+'</span> '+esc(ST[cur.status])+'، ولا يمكن تقديم طلب جديد قبل إغلاقه. <a href="#status">عرض الحالة</a></p>';
+ box.innerHTML=h}
+function renderTrack(){const sid=ME;const out=$('#trackOut');if(!sid){out.innerHTML='';return}
  const mine=LOANS.filter(x=>x.sid===sid).sort((a,b)=>b.createdAt-a.createdAt);
- if(!mine.length){out.innerHTML='<div class="empty" style="margin-top:14px">لا توجد طلبات بهذا الرقم.</div>';return}
- out.innerHTML=mine.map(l=>'<div class="tcard"><div class="h"><b>طلب <span class="num">'+esc(l.ref)+'</span></b>'+pill(l.status)+'</div><div class="note"><span class="num">'+fmt(l.amount)+' ر.س</span> على '+esc(l.months)+' أشهر — قسط <span class="num">'+fmt(inst(l))+' ر.س</span></div>'+steps(l)
+ if(!mine.length){out.innerHTML='<div class="empty">لم تقدّم أي طلب بعد. <a href="#apply">قدّم طلبك الأول</a></div>';return}
+ out.innerHTML=mine.map(l=>'<div class="tcard"><div class="h"><b>طلب <span class="num">'+esc(l.ref)+'</span></b>'+pill(l.status)+'</div><div class="note"><span class="num">'+fmt(l.amount)+' ر.س</span> على '+esc(l.months)+' أشهر — قسط <span class="num">'+fmt(inst(l))+' ر.س</span> — قُدّم '+esc(dstr(l.createdAt))+'</div>'+steps(l)
   +(l.status==='rejected'?'<p class="status no">'+esc(([...(l.history||[])].reverse().find(h=>h.note)||{}).note||'رُفض الطلب')+'</p>':'')
   +(l.startMonth&&['active','closed','pending_fin'].includes(l.status)?'<details'+(l.status==='active'?' open':'')+'><summary style="cursor:pointer;min-height:36px">جدول الأقساط</summary>'+schedule(l)+'</details>':'')+'</div>').join('')}
 
-/* ---------- student session ---------- */
+/* ---------- student: profile ---------- */
+$('#fCollege').innerHTML=COLLEGES.map(c=>'<option>'+c+'</option>').join('');
+$('#fLevel').innerHTML=[1,2,3,4,5,6,7,8].map(n=>'<option value="'+n+'"'+(n===3?' selected':'')+'>المستوى '+n+'</option>').join('');
 $('#fBank').innerHTML='<option value="">— اختر البنك —</option>'+[...new Set(Object.values(BANKS))].map(b=>'<option>'+b+'</option>').join('')+'<option>بنك آخر</option>';
-function ibanHint(){const raw=$('#fIban').value,s=ibanClean(raw),h=$('#ibanHint');
+function ibanHint(){const s=ibanClean($('#fIban').value),h=$('#ibanHint');
  if(!s){h.className='hint note';h.textContent='24 خانة تبدأ بـ SA.';return}
  if(s.length<24){h.className='hint note';h.textContent='أدخلت '+s.length+' من 24 خانة.';return}
  if(ibanOk(s)){h.className='hint ok';const b=bankOf(s);h.textContent='آيبان صحيح'+(b?' — '+b:'');if(b)$('#fBank').value=b}else{h.className='hint no';h.textContent='الآيبان غير صحيح، راجع الأرقام.'}}
@@ -435,20 +492,43 @@ $('#fIban').addEventListener('input',e=>{const el=e.target,end=el.selectionStart
 function profileFor(sid){const p=store.get('sulfa_profile_'+sid);if(p)return p;
  const last=LOANS.filter(x=>x.sid===sid).sort((a,b)=>b.createdAt-a.createdAt)[0];
  return last?{name:last.name,phone:last.phone,gender:last.gender,college:last.college,level:last.level,gpa:last.gpa,iban:last.iban,bank:last.bank,holder:last.holder}:null}
-function fillForm(){if(!ME)return;const p=profileFor(ME)||{};$('#fSid').value=ME;
+function fillProfile(){if(!ME)return;const p=profileFor(ME)||{};$('#profileForm').reset();$('#fSid').value=ME;
  const set=(id,v)=>{if(v!==undefined&&v!==null&&v!=='')$('#'+id).value=v};
  set('fName',p.name);set('fPhone',p.phone);set('fGender',p.gender);set('fCollege',p.college);set('fLevel',p.level||3);set('fGpa',p.gpa);
- set('fIban',p.iban?ibanFmt(p.iban):'');set('fBank',p.bank);set('fHolder',p.holder||p.name);ibanHint()}
-function renderSession(){const on=!!ME;$('#loginGate').hidden=on;$('#loginGate').style.display=on?'none':'';$('#applyRow').hidden=!on;
- if(!on)return;const p=profileFor(ME);const nm=p?.name||'طالب/ـة جديد';
- $('#whoName').textContent=nm;$('#whoSid').textContent=ME;$('#whoAv').textContent=(p?.name||'ط').trim().charAt(0);
- $('#trackSid').value=ME;fillForm();renderTrack()}
+ set('fIban',p.iban?ibanFmt(p.iban):'');set('fBank',p.bank);set('fHolder',p.holder||p.name);$('#c3').checked=!!(p.iban&&ibanOk(p.iban));ibanHint()}
+$('#profileForm').addEventListener('submit',e=>{e.preventDefault();
+ const v=id=>$('#'+id).value.trim();const name=v('fName'),phone=v('fPhone'),gpa=parseFloat(v('fGpa')),iban=ibanClean(v('fIban')),bank=v('fBank'),holder=v('fHolder');
+ if(name.split(/\s+/).length<3)return toast('اكتب الاسم ثلاثيًا على الأقل');
+ if(!(gpa>=0&&gpa<=5))return toast('المعدل بين 0 و5');
+ if(!/^05\d{8}$/.test(phone))return toast('رقم الجوال يبدأ بـ 05 ومن 10 أرقام');
+ if(!ibanOk(iban))return toast('رقم الآيبان غير صحيح، تحقّق منه');
+ if(!bank)return toast('اختر البنك');
+ if(holder.split(/\s+/).length<2)return toast('اكتب اسم صاحب الحساب كما في البنك');
+ if(!$('#c3').checked)return toast('يلزم الإقرار بأن الحساب باسمك');
+ store.set('sulfa_profile_'+ME,{name,phone,gender:v('fGender'),college:v('fCollege'),level:+v('fLevel'),gpa,iban,bank,holder});
+ toast('حُفظت بياناتك');renderAuth();go('apply')});
+
+/* ---------- sessions ---------- */
+const STAFF_KEY='sulfa_staff';
+let STAFF=null;
 function login(sid){sid=String(sid||'').replace(/\D/g,'');if(!/^\d{9}$/.test(sid))return toast('الرقم الجامعي 9 أرقام');
- ME=sid;store.set(SESSION_KEY,sid);$('#successBox').innerHTML='';renderSession();toast('مرحبًا بك')}
+ ME=sid;STAFF=null;store.set(SESSION_KEY,sid);store.del(STAFF_KEY);$('#successBox').innerHTML='';$('#lSid').value='';toast('مرحبًا بك');
+ go(profileMissing(profileFor(sid)).length?'profile':LOANS.some(x=>x.sid===sid)?'status':'apply')}
+function staffLogin(role,no){if(!/^\d{4,8}$/.test(no))return toast('الرقم الوظيفي من 4 إلى 8 أرقام');
+ STAFF={role,no};ME=null;store.set(STAFF_KEY,STAFF);store.del(SESSION_KEY);$('#eNo').value='';toast('مرحبًا، '+ROLE[role].name);go(role)}
+function logout(){ME=null;STAFF=null;store.del(SESSION_KEY);store.del(STAFF_KEY);$('#successBox').innerHTML='';toast('تم تسجيل الخروج');go('home')}
 $('#loginForm').addEventListener('submit',e=>{e.preventDefault();login($('#lSid').value)});
-$('#loginGate').addEventListener('click',e=>{const d=e.target.closest('[data-demo]');if(d){$('#lSid').value=d.dataset.demo;login(d.dataset.demo)}});
-$('#logoutBtn').addEventListener('click',()=>{ME=null;store.del(SESSION_KEY);$('#applyForm').reset();$('#successBox').innerHTML='';$('#lSid').value='';renderSession();toast('تم تسجيل الخروج')});
+$('#homeRow').addEventListener('click',e=>{const d=e.target.closest('[data-demo]');if(d)login(d.dataset.demo)});
+let staffRole='supervisor';
+$('#roleSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;staffRole=b.dataset.r;for(const x of $('#roleSeg').children)x.setAttribute('aria-pressed',x===b)});
+$('#staffForm').addEventListener('submit',e=>{e.preventDefault();staffLogin(staffRole,$('#eNo').value.trim())});
+$('#authBox').addEventListener('click',e=>{const b=e.target.closest('[data-auth]');if(!b)return;e.preventDefault();
+ if(b.dataset.auth==='out')return logout();
+ if(b.dataset.auth==='student'){go('home');setTimeout(()=>{$('#loginForm').scrollIntoView({behavior:'smooth',block:'center'});$('#lSid').focus({preventScroll:true})},60)}
+ if(b.dataset.auth==='staff')go('stafflogin')});
 ME=(s=>/^\d{9}$/.test(s||'')?s:null)(store.get(SESSION_KEY));
+STAFF=(s=>s&&ROLE[s.role]?s:null)(store.get(STAFF_KEY));
+if(STAFF)ME=null;
 
 /* ---------- staff ---------- */
 function kpis(role){const by=s=>LOANS.filter(x=>x.status===s);const act=by('active');
@@ -511,16 +591,33 @@ async function save(l){const body=JSON.parse(JSON.stringify(l));delete body.id;
  if(db){try{await db.collection('loans').doc(l.id).set(body);return true}catch(err){toast(err?.code==='invalid_argument'?'ليست لديك صلاحية الحفظ في هذه المنصة':'تعذّر الحفظ، حاول مجددًا');return false}}
  const i=LOANS.findIndex(x=>x.id===l.id);if(i<0)LOANS.unshift(l);else LOANS[i]=l;renderAll();return true}
 
-function renderAll(){
- const c=s=>LOANS.filter(x=>x.status===s).length;$('#b-sup').textContent=c('pending_sup');$('#b-data').textContent=c('pending_data');$('#b-fin').textContent=c('pending_fin');
- if(view==='student')renderSession();else renderStaff();
-}
-function route(){const h=location.hash.slice(1);view=['student','supervisor','data','finance','terms'].includes(h)?h:'student';
- document.querySelectorAll('nav.roles a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===view?'page':'false'));
- $('#v-student').classList.toggle('on',view==='student');$('#v-terms').classList.toggle('on',view==='terms');$('#v-staff').classList.toggle('on',!!ROLE[view]);$('#staff').innerHTML='';renderAll()}
+/* ---------- navigation ---------- */
+const SVIEWS=['home','apply','status','profile'];
+function navItems(){
+ if(STAFF)return[[STAFF.role,ROLE[STAFF.role].name,LOANS.filter(x=>x.status===ROLE[STAFF.role].st).length],['terms','الطريقة والشروط']];
+ if(ME)return[['apply','تقديم طلب'],['status','حالة طلبي',LOANS.filter(x=>x.sid===ME&&ACTIVE.includes(x.status)).length],['profile','بياناتي'],['terms','الطريقة والشروط']];
+ return[['home','الرئيسية'],['terms','الطريقة والشروط']]}
+function renderNav(){$('#nav').innerHTML=navItems().map(([k,t,n])=>'<a href="#'+k+'"'+(k===view?' aria-current="page"':'')+'>'+esc(t)+(n?' <span class="badge num">'+n+'</span>':'')+'</a>').join('')}
+function renderAuth(){const a=$('#authBox');
+ if(ME){const p=profileFor(ME);a.innerHTML='<span class="me"><span class="av">'+esc((p?.name||'ط').trim().charAt(0))+'</span><span><b>'+esc(p?.name?p.name.split(/\s+/).slice(0,2).join(' '):'طالب/ـة')+'</b><small class="num">'+esc(ME)+'</small></span></span><button class="abtn" data-auth="out">خروج</button>'}
+ else if(STAFF)a.innerHTML='<span class="me"><span class="av">م</span><span><b>'+esc(ROLE[STAFF.role].name)+'</b><small class="num">'+esc(STAFF.no)+'</small></span></span><button class="abtn" data-auth="out">خروج</button>';
+ else a.innerHTML='<a class="abtn gold" href="#home" data-auth="student">دخول الطالب/ـة</a><a class="abtn" href="#stafflogin" data-auth="staff">دخول المشرف والموظفين</a>'}
+function go(v){if(location.hash.slice(1)===v)route();else location.hash=v}
+function renderAll(){renderNav();renderAuth();
+ if(view==='apply')renderSummary();else if(view==='status')renderTrack();else if(ROLE[view])renderStaff()}
+function route(){const h=location.hash.slice(1);const ok=navItems().map(x=>x[0]);if(!ME&&!STAFF)ok.push('stafflogin');
+ view=ok.includes(h)?h:STAFF?STAFF.role:ME?'apply':'home';
+ if(h!==view)try{history.replaceState(null,'','#'+view)}catch(e){}
+ const st=SVIEWS.includes(view);
+ $('#v-student').classList.toggle('on',st);$('#v-stafflogin').classList.toggle('on',view==='stafflogin');$('#v-terms').classList.toggle('on',view==='terms');$('#v-staff').classList.toggle('on',!!ROLE[view]);
+ $('#calcBlock').hidden=!(view==='home'||view==='apply');$('#homeRow').hidden=view!=='home';$('#applyRow').hidden=view!=='apply';$('#statusRow').hidden=view!=='status';$('#profileRow').hidden=view!=='profile';
+ $('#calcTitle').textContent=view==='apply'?'حدّد مبلغ سلفتك ومدتها':'احسب سلفتك قبل أن تقدّم';
+ if(view==='profile')fillProfile();
+ $('#staff').innerHTML='';renderAll();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 
 renderCalc();route();
+
 (async()=>{
  try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){db=null}
  if(!db){LOANS=SAMPLE.map(x=>JSON.parse(JSON.stringify(x)));setSync('preview');renderAll();return}
